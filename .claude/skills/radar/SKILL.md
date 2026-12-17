@@ -16,9 +16,10 @@ Modo normal: presentar 1 hallazgo. Modo automático (tarea programada): si no ha
    Cada uno devuelve máx. 5 candidatos con: nombre, descripción, URL de evidencia, señal de tracción (o "sin métricas") y viabilidad en Claude Pro (HTML/SVG/Canvas/Remotion; sin herramientas de pago).
 3. Descartar candidatos que ya están en `registro.md` (cualquier estado) salvo evolución clara, y los no viables en Pro.
 4. Puntuar por el perfil de gustos de `registro.md` y por encaje con los dos nichos. Elegir 1.
-5. Presentar en el formato de `CLAUDE.md` (4 bloques, corto, móvil). Incluir idea 9:16 con **guion de locución de ~25 s** en una línea.
-6. Registrar el estilo como `propuesto` en `registro.md`, commit y push.
-7. Si no hay nada nuevo: en modo automático no escribir nada; en modo manual decir "Sin estilos nuevos hoy" y ofrecer una variación de un estilo guardado.
+5. En "Cómo replicarlo" indicar **qué repos de `repos.md` se clonarían** para ese estilo (o proponer 1-2 repos nuevos, verificados con `git ls-remote`).
+6. Presentar en el formato de `CLAUDE.md` (4 bloques, corto, móvil). Incluir idea 9:16 con **guion de locución de ~25 s** en una línea.
+7. Registrar el estilo como `propuesto` en `registro.md`, commit y push.
+8. Si no hay nada nuevo: en modo automático no escribir nada; en modo manual decir "Sin estilos nuevos hoy" y ofrecer una variación de un estilo guardado.
 
 ## Reglas
 - Ser honesto sobre evidencia de viralidad.

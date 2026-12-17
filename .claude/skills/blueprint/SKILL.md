@@ -8,6 +8,7 @@ description: Video 9:16 estilo plano técnico (blueprint): líneas blancas sobre
 Estilo: fondo azul `#0b3a6e` con cuadrícula tenue, trazos blancos `#e8f1ff`, fuente monoespaciada, cotas con flechas, cierre con titular grande.
 
 ## Pasos
+0. Correr la skill `referencias` con `/blueprint` para clonar y leer los repos de referencia (explainer-video-skills, animate; librosa si hay música).
 1. Escribir el guion (skill `locucion`) con 4-6 escenas: gancho, dibujo del plano, 2-3 cotas/medidas, resultado, cierre.
 2. Generar voz y `timings.json` (skill `locucion`).
 3. Copiar `ejemplos/blueprint.html` a `salidas/<video>/escena.html` y adaptar: `LINES` (trazos SVG con `at` en segundos tomados de `timings.json`), `LABELS` (cotas) y `TITLE`.
