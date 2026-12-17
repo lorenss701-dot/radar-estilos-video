@@ -13,7 +13,7 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 | /blueprint | técnico, líneas, plano | guardado | 1 | 2026-12-17 | Primer hallazgo. Evidencia: skills de Remotion lo listan; sin métricas de viralidad verificadas. Video de prueba: salidas/bajar-ruedo |
 
 | /three-3d (producto 3D con three.js) | 3d, producto, sastrería | guardado | 1 | 2026-12-17 | Pedido por Lorens. Videos: salidas/cambio-bolsillos (v1), salidas/cambio-bolsillos-v2 (con don Ancízar, sastrería María C y llamado a compartir). v3 realista: salidas/cambio-bolsillos-v3 (estudio de sastre, PBR, desenfoque, vista explotada con etiquetas, subtítulos palabra a palabra; render ~28 min). Render con WebGL por CPU (~2 min) |
-| /maqueta-3d (diorama realista three.js, ciclo de día) | 3d, maqueta, realista, montesol | probado | 1 | 2026-12-17 | Variación de /three-3d para Montesol: "Un día del conserje" (6 a. m. a 10 p. m.), sol que recorre la maqueta, ventanas que se encienden de noche, desenfoque tipo tilt-shift, reloj y etiquetas por tarea, sin datos de residentes. salidas/dia-conserje. Voz Alvaro, 478 créditos |
+| /maqueta-3d (diorama realista three.js, ciclo de día) | 3d, maqueta, realista, montesol | probado | 1 | 2026-12-17 | Variación de /three-3d para Montesol: "Un día del conserje": turno 6 a. m.-2 p. m., relevo del compañero 11 a. m.-7 p. m. (v2, corregido por Lorens), sol que recorre la maqueta, ventanas que se encienden de noche, desenfoque tipo tilt-shift, reloj y etiquetas por tarea, sin datos de residentes. salidas/dia-conserje. Voz Alvaro, 478 + 497 créditos (v2) |
 
 ## Pendientes (candidatos aún no presentados)
 - Kinetic typography con aura (texto que reacciona a la voz)

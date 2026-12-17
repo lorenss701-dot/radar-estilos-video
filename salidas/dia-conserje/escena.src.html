@@ -20,6 +20,7 @@
   #outro{left:70px;right:70px;top:170px;padding:44px 30px 48px;border-radius:40px;background:rgba(246,241,231,.96);text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
   #outro .m{font:700 30px "DejaVu Sans Mono",monospace;letter-spacing:6px;color:#e8692b}
   #outro h1{margin:10px 0 0;font:900 92px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px}
+  #outro .sub{margin-top:22px;font:700 34px "Inter Display","Inter",sans-serif;color:#3a332b}
   #share{left:70px;right:70px;top:170px;padding:40px 30px 46px;border-radius:40px;background:#e8692b;text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
   #share .q{font:800 44px/1.2 "Inter Display","Inter",sans-serif}
   #share h1{margin:18px 0 0;font:900 92px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px;color:#fff}
@@ -29,7 +30,7 @@
 <svg id="svg" width="1080" height="1920"></svg>
 <div id="calls"></div>
 <div id="cap" class="ui"></div>
-<div id="outro" class="ui"><div class="m">UN DÍA DEL CONSERJE</div><h1>Así se cuida una unidad residencial</h1></div>
+<div id="outro" class="ui"><div class="m">UN DÍA DEL CONSERJE</div><h1>Así se cuida una unidad residencial</h1><div class="sub">Turno 6 a. m. – 2 p. m. · Relevo 11 a. m. – 7 p. m.</div></div>
 <div id="share" class="ui"><div class="q">¿Trabajas en propiedad horizontal?</div><h1 id="s1">COMPARTE ESTE VIDEO →</h1></div>
 <script type="module">
 import * as THREE from 'three';
@@ -43,7 +44,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const WORDS = __WORDS__;
-window.DURATION = 31.3;
+window.DURATION = 32.7;
 const W = 1080, H = 1920;
 let seed = 21; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -167,7 +168,7 @@ function person(uniform, vest) { const g = new THREE.Group(); const skin = std({
   const capM = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.0092, 0.005, 16), std({ color: uniform })); capM.position.y = 0.079;
   const visor = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.0015, 0.01), std({ color: uniform })); visor.position.set(0.009, 0.0765, 0);
   g.add(legs, torso, v, head, capM, visor); g.traverse(m => { m.castShadow = true; }); g.userData.legs = legs; scene.add(g); return g; }
-const conserje = person(0x2c5aa0, 0xd8f23a); const guard = person(0x1d1f24, 0xd8f23a);
+const conserje = person(0x2c5aa0, 0xd8f23a); const guard = person(0x3d6b4f, 0xd8f23a);
 const broom = new THREE.Group(); { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.0015, 0.0015, 0.075, 6), std({ color: 0xc89b5a })); s.position.y = 0.037; const b = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.008, 0.008), std({ color: 0x2e7d4f })); broom.add(s, b); broom.traverse(m => m.castShadow = true); } conserje.add(broom); broom.position.set(0.016, 0, 0);
 const mop = broom.clone(); mop.children[1].material = std({ color: 0xdcd6c8 }); conserje.add(mop);
 const bucket = add(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.009, 0.016, 16), std({ color: 0xe0a21c, roughness: .4 })));
@@ -175,13 +176,13 @@ const phone = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.012, 0.007), std({ c
 const carry = box(0.024, 0.018, 0.018, kraft, 0, 0, 0, 0.002); conserje.add(carry); carry.position.set(0.013, 0.05, 0);
 const clip = new THREE.Mesh(new THREE.BoxGeometry(0.002, 0.016, 0.012), std({ color: 0xf2f0ea })); clip.position.set(0.012, 0.052, 0); conserje.add(clip);
 // recorrido del conserje (t, x, z)
-const PATH = [[0, 0.4, 0.53], [1.5, 0.4, 0.53], [2.3, 0.42, 0.52], [4.5, 0.42, 0.52], [5.55, -0.3, -0.12], [7.8, -0.36, -0.12], [8.9, 0.42, 0.52], [10.9, 0.42, 0.52], [11.7, 0.2, 0.0],
-  [12.4, 0.0, 0.08], [13.6, -0.62, 0.5], [15.5, -0.66, 0.5], [16.7, 0.62, -0.3], [17.9, 0.62, -0.36], [18.9, 0.22, 0.27], [20.1, -0.5, -0.13], [22.5, -0.5, -0.13], [23.9, 0.46, 0.51], [25.2, 0.46, 0.51], [26.2, 0.3, 0.75], [27.6, 0.3, 1.3], [31.3, 0.3, 1.1]];
-const GPATH = [[0, 0.47, 1.4], [22.6, 0.47, 1.4], [23.2, 0.36, 0.7], [23.9, 0.4, 0.49], [31.3, 0.4, 0.49]];
+const PATH = [[0, 0.4, 0.53], [1.5, 0.4, 0.53], [2.3, 0.42, 0.52], [4.6, 0.42, 0.52], [5.6, -0.3, -0.12], [7.85, -0.36, -0.12], [8.9, 0.42, 0.52], [15.95, 0.42, 0.52],
+  [16.6, 0.2, 0.0], [17.2, 0.0, 0.08], [18.0, -0.62, 0.5], [19.8, -0.66, 0.5], [20.9, 0.62, -0.3], [21.9, 0.62, -0.36], [22.9, 0.22, 0.27], [23.9, -0.5, -0.13], [26.5, -0.5, -0.13], [27.6, -0.33, 0.3], [29.5, 0.3, 1.3], [32.7, 0.3, 1.3]];
+const GPATH = [[0, 0.47, 1.4], [12.0, 0.47, 1.4], [12.7, 0.36, 0.7], [13.3, 0.33, 0.49], [23.2, 0.33, 0.49], [25.0, -0.44, -0.1], [26.6, -0.44, -0.1], [28.8, 0.36, 0.52], [32.7, 0.36, 0.52]];
 function placePerson(p, path, t, dt = 0.05) { const [x, z] = pw(t, path), [x2, z2] = pw(t + dt, path), [x0, z0] = pw(t - dt, path); const vx = x2 - x0, vz = z2 - z0, sp = Math.hypot(vx, vz) / (2 * dt);
   p.position.set(x, 0.006 + (sp > 0.02 ? Math.abs(Math.sin(t * 18)) * 0.003 : 0), z); if (sp > 0.02) p.userData.yaw = Math.atan2(-vz, vx); p.rotation.y = p.userData.yaw ?? -Math.PI / 2; return sp; }
 // ---------------- hora del día: sol, cielo y luces ----------------
-const HOUR = [[0, 6], [4.64, 7], [7.88, 10], [11.8, 12], [15.57, 15], [19.04, 18], [22.6, 22], [25.2, 22.4], [31.3, 22.6]];
+const HOUR = [[0, 6], [4.72, 7], [7.92, 9], [12.0, 11], [16.0, 12], [19.84, 13], [23.12, 14], [26.5, 14.1], [29.5, 18.4], [32.7, 19.1]];
 const SKY = [[5.5, 0x0f1a2e], [6.2, 0xf0a77c], [7.5, 0xa9cbe8], [16.5, 0x9fc4e6], [17.8, 0xe6895a], [18.6, 0x2a2f55], [19.5, 0x0c1526], [24, 0x0c1526]];
 const skyAt = h => { for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) { const a = new THREE.Color(SKY[i - 1][1]), b = new THREE.Color(SKY[i][1]); return a.lerp(b, (h - SKY[i - 1][0]) / (SKY[i][0] - SKY[i - 1][0])); } return new THREE.Color(SKY[SKY.length - 1][1]); };
 function daylight(h) { const th = (h - 6) / 12 * Math.PI; const el = Math.sin(th); const night = clamp((h - 18.3) / 1.2) + clamp((6.4 - h) / 0.6);
@@ -193,32 +194,34 @@ function daylight(h) { const th = (h - 6) / 12 * Math.PI; const el = Math.sin(th
   sign.material.emissiveIntensity = .15 + .8 * moon; bloom.strength = lerp(0.18, 0.55, moon); }
 // ---------------- cámara ----------------
 const KEYS = [ // t, pos, objetivo, apertura
-  [0, [0.95, 0.42, 0.0], [0.45, 0.06, 0.56], .03], [4.4, [0.88, 0.38, 0.06], [0.44, 0.05, 0.54], .03],
-  [5.4, [0.08, 0.42, 0.55], [-0.32, 0.08, -0.14], .035], [7.7, [0.0, 0.4, 0.52], [-0.33, 0.08, -0.15], .035],
-  [8.7, [0.85, 0.4, 0.05], [0.47, 0.05, 0.54], .03], [11.0, [0.8, 0.37, 0.1], [0.46, 0.05, 0.54], .03],
-  [12.2, [0.3, 1.35, 1.75], [-0.1, 0.1, 0.1], .012], [13.5, [-0.12, 0.45, 0.95], [-0.62, 0.05, 0.38], .03], [15.4, [-0.15, 0.42, 0.9], [-0.63, 0.05, 0.38], .03],
-  [16.6, [1.25, 0.55, 0.2], [0.58, 0.12, -0.36], .03], [17.9, [1.2, 0.5, 0.25], [0.57, 0.1, -0.38], .03], [18.8, [0.85, 0.55, 0.95], [0.22, 0.03, 0.22], .025],
-  [19.9, [-1.0, 0.5, 0.6], [-0.48, 0.08, -0.15], .035], [22.4, [-0.95, 0.48, 0.55], [-0.49, 0.08, -0.16], .035],
-  [23.6, [0.9, 0.4, 0.05], [0.45, 0.05, 0.54], .03], [25.1, [0.85, 0.38, 0.1], [0.45, 0.05, 0.54], .03],
-  [26.6, [1.75, 2.0, 2.4], [0.0, 0.2, -0.05], .008], [31.3, [-0.7, 2.05, 2.75], [0.0, 0.2, -0.05], .008]];
+  [0, [0.95, 0.42, 0.0], [0.45, 0.06, 0.56], .03], [4.5, [0.88, 0.38, 0.06], [0.44, 0.05, 0.54], .03],
+  [5.4, [0.08, 0.42, 0.55], [-0.32, 0.08, -0.14], .035], [7.75, [0.0, 0.4, 0.52], [-0.33, 0.08, -0.15], .035],
+  [8.7, [0.85, 0.4, 0.05], [0.47, 0.05, 0.54], .03], [11.9, [0.8, 0.37, 0.1], [0.46, 0.05, 0.54], .03],
+  [12.6, [0.84, 0.38, 0.1], [0.39, 0.05, 0.52], .03], [15.85, [0.78, 0.34, 0.16], [0.38, 0.05, 0.52], .03],
+  [16.7, [0.3, 1.35, 1.75], [-0.1, 0.1, 0.1], .012], [17.9, [-0.12, 0.45, 0.95], [-0.62, 0.05, 0.38], .03], [19.7, [-0.15, 0.42, 0.9], [-0.63, 0.05, 0.38], .03],
+  [20.8, [1.25, 0.55, 0.2], [0.58, 0.12, -0.36], .03], [21.9, [1.2, 0.5, 0.25], [0.57, 0.1, -0.38], .03], [22.8, [0.85, 0.55, 0.95], [0.22, 0.03, 0.22], .025],
+  [23.9, [-1.0, 0.5, 0.6], [-0.48, 0.08, -0.15], .035], [26.4, [-0.95, 0.48, 0.55], [-0.49, 0.08, -0.16], .035],
+  [27.8, [1.75, 2.0, 2.4], [0.0, 0.2, -0.05], .008], [32.7, [-0.7, 2.05, 2.75], [0.0, 0.2, -0.05], .008]];
 const tgt = new THREE.Vector3();
 function camAt(t) { const [px, py, pz, tx, ty, tz, ap] = pw(t, KEYS.map(a => [a[0], ...a[1], ...a[2], a[3]])); cam.position.set(px, py, pz); tgt.set(tx, ty, tz);
   const d = cam.position.distanceTo(tgt); cam.position.x += Math.sin(t * .6) * d * .015; cam.position.y += Math.sin(t * .45 + 1) * d * .01; cam.lookAt(tgt); cam.updateMatrixWorld();
   bokeh.uniforms.focus.value = d; bokeh.uniforms.aperture.value = ap; }
 // ---------------- interfaz ----------------
-const STEPS = [[0, 4.5, 'PORTERÍA', 'Apertura y minuta'], [4.64, 7.85, 'LOBBY', 'Barrer y limpiar ascensor'], [7.88, 11.78, 'PORTERÍA', 'Paquetes: registro y entrega'], [11.8, 15.55, 'ZONAS COMUNES', 'Ronda y shut de basuras'],
-  [15.57, 19.0, 'ASEO', 'Escaleras y parqueadero'], [19.04, 22.58, 'ADMINISTRACIÓN', 'Reporte de novedades'], [22.6, 25.2, 'PORTERÍA', 'Entrega de turno']];
+const STEPS = [[0, 4.6, 'PORTERÍA', 'Apertura y minuta'], [4.72, 7.85, 'LOBBY', 'Barrer y limpiar ascensor'], [7.92, 11.9, 'PORTERÍA', 'Paquetes: registro y entrega'], [12.0, 15.9, 'RELEVO', 'Llega el compañero'],
+  [16.0, 19.8, 'ZONAS COMUNES', 'Ronda y shut de basuras'], [19.84, 23.0, 'ASEO', 'Escaleras y parqueadero'], [23.12, 26.5, 'ADMINISTRACIÓN', 'Novedades y entrega de turno']];
 const CALLS = [ // inicio, fin, ancla, texto, dx, dy
-  [3.0, 4.4, () => new THREE.Vector3(0.47, 0.11, 0.6), '<b>Minuta</b> de la noche', -380, -260],
+  [3.0, 4.5, () => new THREE.Vector3(0.47, 0.11, 0.6), '<b>Minuta</b> de la noche', -380, -260],
   [5.9, 7.0, () => conserje.position.clone().add(new THREE.Vector3(0, 0.05, 0)), '<b>Barrido</b> del lobby', -360, -280],
-  [6.9, 7.8, () => elev.position, '<b>Ascensor</b> limpio', 40, -300],
-  [9.1, 10.9, () => packs[3].position, '<b>Paquetes</b> · registro', -380, -260],
-  [12.7, 13.6, () => conserje.position.clone().add(new THREE.Vector3(0, 0.05, 0)), '<b>Ronda</b> de seguridad', -300, -300],
-  [14.2, 15.5, () => bins[1].position, 'Shut: <b>blanca · negra · verde</b>', -420, -280],
-  [17.2, 18.0, () => new THREE.Vector3(0.55, 0.06, -0.46), '<b>Escaleras</b> lavadas', -380, -260],
-  [18.0, 19.0, () => new THREE.Vector3(0.2, 0.01, 0.2), '<b>Parqueadero</b>', -260, -300],
-  [20.2, 22.5, () => sign.position, 'Reporte a la <b>administración</b>', -420, -260],
-  [24.0, 25.2, () => guard.position.clone().add(new THREE.Vector3(0, 0.06, 0)), 'Entrega al <b>turno de noche</b>', -400, -280]];
+  [6.95, 7.8, () => elev.position, '<b>Ascensor</b> limpio', 40, -300],
+  [9.2, 11.1, () => packs[3].position, '<b>Paquetes</b> · registro', -380, -260],
+  [12.7, 15.85, () => guard.position.clone().add(new THREE.Vector3(0, 0.07, 0)), 'Compañero · <b>11 a. m. – 7 p. m.</b>', -440, -420],
+  [13.9, 15.85, () => conserje.position.clone().add(new THREE.Vector3(0, 0.07, 0)), 'Mi turno · <b>6 a. m. – 2 p. m.</b>', -160, -230],
+  [17.0, 17.9, () => conserje.position.clone().add(new THREE.Vector3(0, 0.05, 0)), '<b>Ronda</b> de seguridad', -300, -300],
+  [18.5, 19.75, () => bins[1].position, 'Shut: <b>blanca · negra · verde</b>', -420, -280],
+  [21.4, 22.2, () => new THREE.Vector3(0.55, 0.06, -0.46), '<b>Escaleras</b> lavadas', -380, -260],
+  [22.2, 23.0, () => new THREE.Vector3(0.2, 0.01, 0.2), '<b>Parqueadero</b>', -260, -300],
+  [24.0, 25.3, () => sign.position, 'Novedades a la <b>administración</b>', -420, -260],
+  [25.45, 26.5, () => guard.position.clone().add(new THREE.Vector3(0, 0.07, 0)), 'Entrego el turno: <b>él sigue hasta las 7</b>', -300, -300]];
 const svg = document.getElementById('svg'), callsEl = document.getElementById('calls');
 const callEls = CALLS.map(() => { const d = document.createElement('div'); d.className = 'call'; callsEl.appendChild(d); const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', '#f6f1e7'); l.setAttribute('stroke-width', '3');
   const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', '9'); c.setAttribute('fill', '#e8692b'); c.setAttribute('stroke', '#f6f1e7'); c.setAttribute('stroke-width', '4'); svg.append(l, c); return { d, l, c }; });
@@ -234,27 +237,27 @@ function ui(t, h) {
     v.copy(c[2]()).project(cam); const ax = (v.x + 1) / 2 * W, ay = (1 - v.y) / 2 * H; const bx = clamp(ax + c[4], 40, W - 460), by = clamp(ay + c[5], 400, H - 700);
     e.d.innerHTML = c[3]; e.d.style.left = bx + 'px'; e.d.style.top = by + 'px'; e.d.style.transform = `scale(${.85 + .15 * k(t, c[0], .3)})`;
     const lx = bx + e.d.offsetWidth / 2, ly = by + e.d.offsetHeight; e.l.setAttribute('x1', ax); e.l.setAttribute('y1', ay); e.l.setAttribute('x2', lx); e.l.setAttribute('y2', ly); e.c.setAttribute('cx', ax); e.c.setAttribute('cy', ay); });
-  document.getElementById('outro').style.opacity = fadeIO(t, 25.25, 27.55, .35);
-  const sh = document.getElementById('share'); sh.style.opacity = k(t, 27.65, .35); const s1 = document.getElementById('s1'); s1.style.opacity = k(t, 29.6, .3); s1.style.transform = `scale(${1 + (t > 29.6 ? .05 * Math.sin((t - 29.6) * 8) : 0)})`;
+  document.getElementById('outro').style.opacity = fadeIO(t, 26.65, 29.0, .35);
+  const sh = document.getElementById('share'); sh.style.opacity = k(t, 29.05, .35); const s1 = document.getElementById('s1'); s1.style.opacity = k(t, 31.0, .3); s1.style.transform = `scale(${1 + (t > 31.0 ? .05 * Math.sin((t - 31.0) * 8) : 0)})`;
 }
 // ---------------- animación ----------------
 window.render = function (t) {
   const h = pwLin(t, HOUR); daylight(h); camAt(t); grain.uniforms.time.value = t;
-  placePerson(conserje, PATH, t); const gs = placePerson(guard, GPATH, t); guard.visible = t > 22.6;
+  placePerson(conserje, PATH, t); const gs = placePerson(guard, GPATH, t); guard.visible = t > 12.0;
   // herramientas según la tarea
-  broom.visible = t > 5.5 && t < 7.85; broom.rotation.z = 0.5 + 0.35 * Math.sin(t * 9); broom.rotation.x = 0.2 * Math.sin(t * 9);
-  mop.visible = t > 16.7 && t < 18.95; mop.rotation.z = 0.5 + 0.3 * Math.sin(t * 8); mop.position.set(0.016, 0, 0);
-  bucket.visible = t > 16.7 && t < 19.2; bucket.position.set(0.6, 0.014, -0.27);
-  phone.visible = t > 20.1 && t < 22.5; clip.visible = (t > 2.2 && t < 4.5) || (t > 9.9 && t < 10.9);
-  carry.visible = t > 10.9 && t < 11.8;
+  broom.visible = t > 5.6 && t < 7.85; broom.rotation.z = 0.5 + 0.35 * Math.sin(t * 9); broom.rotation.x = 0.2 * Math.sin(t * 9);
+  mop.visible = t > 20.9 && t < 22.9; mop.rotation.z = 0.5 + 0.3 * Math.sin(t * 8); mop.position.set(0.016, 0, 0);
+  bucket.visible = t > 20.9 && t < 23.2; bucket.position.set(0.6, 0.014, -0.27);
+  phone.visible = t > 24.0 && t < 25.3; clip.visible = (t > 2.2 && t < 4.6) || (t > 10.1 && t < 11.1);
+  carry.visible = t > 11.1 && t < 11.9;
   // talanquera: sube al abrir y deja salir un carro
   const up = fadeIO(t, 1.45, 4.1, .5); arm.rotation.z = -1.35 * up;
   const cx = pw(t, [[0, 0.45, 0.33, Math.PI / 2], [1.8, 0.45, 0.33, Math.PI / 2], [2.6, 0.45, 0.55, Math.PI / 2], [3.9, 0.3, 1.25, Math.PI / 2], [31.3, 0.3, 1.25, Math.PI / 2]]);
   mover.position.set(cx[0], 0.009, cx[1]); mover.rotation.y = cx[2]; mover.visible = t < 3.9;
   // paquetes: llegan, se registran y se entregan
-  packs.forEach((p, i) => { const a = k(t, 8.65 + i * 0.25, .3); p.visible = a > 0.01 && t < 10.95; p.position.copy(p.userData.base); p.position.y += 0.06 * (1 - a); p.scale.setScalar(Math.max(a, 0.01)); });
+  packs.forEach((p, i) => { const a = k(t, 8.8 + i * 0.25, .3); p.visible = a > 0.01 && t < 11.12; p.position.copy(p.userData.base); p.position.y += 0.06 * (1 - a); p.scale.setScalar(Math.max(a, 0.01)); });
   // lavado: piso mojado brillante
-  const wet = fadeIO(t, 16.9, 21.5, .5); stairMat.clearcoat = wet; parkMat.clearcoat = wet * fadeIO(t, 18.0, 23, .5); stairMat.roughness = lerp(.8, .35, wet);
+  const wet = fadeIO(t, 21.0, 25.5, .5); stairMat.clearcoat = wet; parkMat.clearcoat = wet * fadeIO(t, 22.0, 26, .5); stairMat.roughness = lerp(.8, .35, wet);
   ui(t, h);
   composer.render();
 };
