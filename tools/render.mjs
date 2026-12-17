@@ -19,15 +19,18 @@ if (args.length < 2) {
 const scene = path.resolve(args[0]);
 const out = path.resolve(args[args.length - 1]);
 const audio = args.length === 3 ? path.resolve(args[1]) : null;
-const FPS = 30, W = 1080, H = 1920;
+const FPS = Number(process.env.FPS || 30), W = 1080, H = 1920;
+const T0 = Number(process.env.T0 || 0); // inicio (s) para pruebas parciales
 
 let duration = Number(process.env.DURATION || 0);
 if (audio && !duration) {
   duration = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', audio]).toString()) + 0.4;
 }
 
-const browser = await chromium.launch({ args: ['--no-sandbox'] });
+const browser = await chromium.launch({ args: ['--no-sandbox', '--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
+page.on('pageerror', (e) => console.error('PAGEERROR', e.message));
+page.on('console', (m) => m.type() === 'error' && console.error('CONSOLE', m.text()));
 await page.goto('file://' + scene);
 await page.waitForFunction(() => typeof window.render === 'function');
 if (!duration) duration = await page.evaluate(() => window.DURATION || 20);
@@ -44,7 +47,7 @@ let closed = false;
 const done = new Promise((r) => ff.on('close', () => { closed = true; r(); }));
 ff.stdin.on('error', () => {});
 for (let i = 0; i < frames && !closed; i++) {
-  await page.evaluate((t) => window.render(t), i / FPS);
+  await page.evaluate((t) => window.render(t), T0 + i / FPS);
   const png = await page.screenshot({ type: 'png' });
   if (closed) break; // ffmpeg ya terminó (-shortest con el audio)
   if (!ff.stdin.write(png)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), done]);
