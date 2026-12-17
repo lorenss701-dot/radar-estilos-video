@@ -14,7 +14,7 @@ Estado "verificado" = el repo existe y responde a `git ls-remote` desde la sesi�
 | `iart-ai/explainer-video-skills` | Guion, storyboard y render de explicativos | Sí | explainer, blueprint | verificado |
 | `laulauraluo/explainer-decks` | Pixel-deck e isometric block-deck en un HTML | Sí | pixel, isométrico | verificado |
 | `cth9191/animate` | Estilos: papel recortado, tinta, riso, pixel, isométrico | Sí | tinta, papel, línea | verificado |
-| `ahujasid/blender-mcp` | Blender controlado por IA (video muestra producto 3D) | **No**: exige Blender de escritorio | 3D fotorreal | verificado, **descartado por restricción Pro/móvil** |
+| `ahujasid/blender-mcp` | Blender controlado por IA (video muestra producto 3D) | **Con condiciones**: Lorens tiene Blender en un computador; exige ese equipo encendido y conectado a Claude (Remote Control) | 3D fotorreal | verificado, **opcional** (alternativa en la nube: `bpy` por pip, sin probar) |
 | "Lemo Opuscar" (repo 4 del video) | Escenas: faro con olas, ruta isométrica, tinta, señal de radar | Por confirmar | explainer ilustrado | **NO identificado**: Lorens debe confirmar el nombre/URL |
 
 ## Cómo se usan (regla del radar)
