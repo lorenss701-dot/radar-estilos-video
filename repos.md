@@ -17,6 +17,13 @@ Estado "verificado" = el repo existe y responde a `git ls-remote` desde la sesi�
 | `ahujasid/blender-mcp` | Blender controlado por IA | **No**: Lorens decidió descartarlo (2026-12-17) | — | **DESCARTADO por decisión de Lorens. No clonar ni proponer.** |
 | "Lemo Opuscar" (repo 4 del video) | Escenas: faro con olas, ruta isométrica, tinta, señal de radar | Por confirmar | explainer ilustrado | **NO identificado**: Lorens debe confirmar el nombre/URL |
 
+## Receta "realista" (probada en salidas/cambio-bolsillos-v3)
+- Escena de estudio sobre mesa (tapete de corte, madera, utilería), tela con volumen (malla sobre SDF) y texturas PBR procedurales.
+- Luz: `RoomEnvironment` + luz principal con sombras suaves. Mapeo ACES.
+- Post: `BokehPass` (desenfoque de fondo), `UnrealBloomPass`, grano + viñeta. Todo de `mrdoob/three.js/examples/jsm`, sin React.
+- Tendencias aplicadas: vista explotada con etiquetas, tipografía editorial (Inter Display), subtítulos palabra a palabra.
+- Costo: render ~28 min por 25 s (CPU, sin GPU).
+
 ## Cómo se usan (regla del radar)
 Antes de producir un video con un estilo, la skill clona con `--depth 1` solo los repos que ese estilo necesita, **los lee como referencia** (ejemplos, patrones, README) y adapta el código a la escena. Ver skill `referencias`.
 
