@@ -10,14 +10,14 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 | /breakdown | corte, puntos, técnico | referencia | 0 | 2026-12-17 | Del video de referencia |
 | /kurzgesagt | ilustración, explainer | referencia | 0 | 2026-12-17 | Del video de referencia |
 | /dan-koe | tipográfico, minimal | referencia | 0 | 2026-12-17 | Del video de referencia |
-| /blueprint | técnico, líneas, plano | propuesto | 0 | 2026-12-17 | Primer hallazgo. Evidencia: skills de Remotion lo listan; sin métricas de viralidad verificadas |
+| /blueprint | técnico, líneas, plano | guardado | 1 | 2026-12-17 | Primer hallazgo. Evidencia: skills de Remotion lo listan; sin métricas de viralidad verificadas. Video de prueba: salidas/bajar-ruedo |
 
 ## Pendientes (candidatos aún no presentados)
 - Kinetic typography con aura (texto que reacciona a la voz)
 - Bento / neobrutal de datos
 
 ## Perfil de gustos (lo actualiza /decision)
-Puntos por etiqueta: guardar +2, variación +1, descartar −2. Aún sin datos.
+Puntos por etiqueta: guardar +2, variación +1, descartar −2. técnico +2, líneas +2, plano +2 (guardó /blueprint).
 
 ## Hallazgos y vistos
-- 2026-12-17: /blueprint presentado. Pendiente decisión de Lorens.
+- 2026-12-17: /blueprint presentado. Lorens eligió "Guardarlo y probarlo con voz de ElevenLabs". Voz usada: Alvaro (ver salidas/voz.txt).

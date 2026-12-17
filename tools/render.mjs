@@ -40,12 +40,16 @@ ffArgs.push(out);
 const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 
 const frames = Math.ceil(duration * FPS);
-for (let i = 0; i < frames; i++) {
+let closed = false;
+const done = new Promise((r) => ff.on('close', () => { closed = true; r(); }));
+ff.stdin.on('error', () => {});
+for (let i = 0; i < frames && !closed; i++) {
   await page.evaluate((t) => window.render(t), i / FPS);
   const png = await page.screenshot({ type: 'png' });
-  if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
+  if (closed) break; // ffmpeg ya terminó (-shortest con el audio)
+  if (!ff.stdin.write(png)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), done]);
 }
-ff.stdin.end();
-await new Promise((r) => ff.on('close', r));
+if (!closed) ff.stdin.end();
+await done;
 await browser.close();
 console.log(`OK ${out} (${duration.toFixed(1)} s, ${frames} frames)`);

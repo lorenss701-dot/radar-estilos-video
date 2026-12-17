@@ -9,8 +9,8 @@ Los videos de este repo siempre llevan voz. Flujo:
 
 1. **Guion**: 20-30 s, frases cortas, por escenas. Español neutro de Medellín. Sin datos de residentes.
 2. **Voz**: usar `creative_list_voices` (ElevenLabs MCP) y elegir una voz clara en español; decir cuál se eligió. Si el usuario ya fijó una voz, está en `salidas/voz.txt`.
-3. **Generar**: `creative_generate_speech` con **una sola toma** (generations_count 1). Gasta créditos del usuario en ElevenLabs: nunca repetir una generación para "reintentar". Esperar con `creative_get_flow_run_status` hasta que termine y descargar el audio a `salidas/<video>/voz.mp3`.
-4. **Tiempos**: transcribir el audio (`creative_transcribe_audio`, con marcas por palabra) y guardar `salidas/<video>/timings.json`:
+3. **Generar**: `creative_generate_speech` con **una sola toma** (generations_count 1). Gasta créditos del usuario en ElevenLabs: nunca repetir una generación para "reintentar". Esperar con `creative_get_flow_run_status` hasta que termine y descargar el audio a `salidas/<video>/voz.mp3`. Descargar con `fallback_download_url` (storage.googleapis.com) **copiada completa, sin quitar parámetros**: el host elevenlabsusercontent.com está bloqueado en la red de la sesión.
+4. **Tiempos**: el resultado de `creative_get_flow_run_status` de la generación ya trae `words` con `start`/`end` por palabra: usarlo directamente (no hace falta transcribir ni gastar más). Solo si no vienen, transcribir el audio (`creative_transcribe_audio`, con marcas por palabra) y guardar `salidas/<video>/timings.json`:
    ```json
    { "duration": 24.2, "words": [{"w":"Bajar","s":0.30,"e":0.62}] }
    ```

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b3a6e;width:1080px;height:1920px;overflow:hidden}
+  svg{display:block} text{font-family:"DejaVu Sans Mono",monospace;fill:#e8f1ff}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+window.DURATION = 17.3;
+// Tiempos tomados de timings.json (inicio de la palabra clave que dispara cada elemento)
+const T = { title:0.0, pants:1.04, hemLine:5.2, measure:7.6, label3:8.0, cut:9.2, cutLabel:10.24, after:12.6, medida:13.6, end:14.56, simple:16.32 };
+const PANTS = "M380 420 L700 420 L720 1380 L560 1380 L540 760 L520 1380 L360 1380 Z";
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById("s");
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-v,3), k=(t,at,d)=>ease(clamp((t-at)/d));
+for(let x=0;x<=1080;x+=60)el("line",{x1:x,y1:0,x2:x,y2:1920,stroke:"#fff","stroke-opacity":.07});
+for(let y=0;y<=1920;y+=60)el("line",{x1:0,y1:y,x2:1080,y2:y,stroke:"#fff","stroke-opacity":.07});
+const defs=el("defs",{}); const cp=document.createElementNS(NS,"clipPath"); cp.setAttribute("id","c"); defs.appendChild(cp);
+const r=document.createElementNS(NS,"rect"); r.setAttribute("x",0);r.setAttribute("y",0);r.setAttribute("width",1080);r.setAttribute("height",1290); cp.appendChild(r);
+const title=el("text",{x:540,y:250,"text-anchor":"middle","font-size":84,"font-weight":700}); title.textContent="BAJAR EL RUEDO";
+const sub=el("text",{x:540,y:320,"text-anchor":"middle","font-size":38}); sub.textContent="Sastrería · paso a paso";
+const fill=el("path",{d:PANTS,fill:"#e8f1ff","clip-path":"url(#c)"});
+const pants=el("path",{d:PANTS,fill:"none",stroke:"#e8f1ff","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"}); const PL=pants.getTotalLength();
+const hem=el("path",{d:"M340 1380 L740 1380",fill:"none",stroke:"#ffd24a","stroke-width":5,"stroke-dasharray":"18 14"});
+const cut=el("path",{d:"M340 1290 L740 1290",fill:"none",stroke:"#ff6b6b","stroke-width":6});
+const cutLen=400;
+const dim=el("path",{d:"M800 1380 L800 1290 M780 1380 L820 1380 M780 1290 L820 1290",fill:"none",stroke:"#e8f1ff","stroke-width":4});
+const hemL=el("text",{x:90,y:1392,"font-size":34}); hemL.textContent="ruedo actual";
+const cutL=el("text",{x:90,y:1302,"font-size":34}); cutL.textContent="corte";
+const cm=el("text",{x:840,y:1352,"font-size":64,"font-weight":700}); cm.textContent="−3 cm";
+const med=el("text",{x:540,y:1520,"text-anchor":"middle","font-size":46}); med.textContent="a tu medida";
+const end=el("text",{x:540,y:1700,"text-anchor":"middle","font-size":76,"font-weight":700}); end.textContent="ANTES → DESPUÉS";
+const sim=el("text",{x:540,y:1780,"text-anchor":"middle","font-size":40}); sim.textContent="así de simple";
+window.render=function(t){
+  const a=k(t,T.title,.5); title.setAttribute("opacity",a); sub.setAttribute("opacity",a*.8);
+  const p=k(t,T.pants,2.4); pants.setAttribute("stroke-dasharray",PL); pants.setAttribute("stroke-dashoffset",PL*(1-p));
+  hem.setAttribute("opacity",k(t,T.hemLine,.6)); hemL.setAttribute("opacity",k(t,T.hemLine,.4));
+  dim.setAttribute("opacity",k(t,T.measure,.5)); cm.setAttribute("opacity",k(t,T.label3,.4));
+  const c=k(t,T.cut,1.0); cut.setAttribute("stroke-dasharray",cutLen); cut.setAttribute("stroke-dashoffset",cutLen*(1-c)); cut.setAttribute("opacity",c>0?1:0);
+  cutL.setAttribute("opacity",k(t,T.cutLabel,.4));
+  fill.setAttribute("opacity",.22*k(t,T.after,.8));
+  med.setAttribute("opacity",k(t,T.medida,.5));
+  end.setAttribute("opacity",k(t,T.end,.5)); sim.setAttribute("opacity",k(t,T.simple,.4));
+};
+window.render(0);
+</script></body></html>
