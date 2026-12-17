@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#0b3a6e;width:1080px;height:1920px;overflow:hidden}
+  svg{display:block}
+  text{font-family:"DejaVu Sans Mono",monospace;fill:#e8f1ff}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// ---- Configuración editable (tiempos en segundos; sustituir por timings.json) ----
+window.DURATION = 14;
+const TITLE = { text: "BAJAR EL RUEDO", sub: "Ejemplo: pantalón", at: 0.2 };
+// Trazos: d = path SVG, at = inicio, dur = duración
+const LINES = [
+  { d: "M380 420 L700 420 L720 1380 L560 1380 L540 760 L520 1380 L360 1380 Z", at: 1.0, dur: 3.0 }, // pantalón
+  { d: "M360 1250 L720 1250", at: 4.5, dur: 1.2, dash: true },                                        // línea ruedo actual
+  { d: "M350 1320 L730 1320", at: 6.0, dur: 1.2, dash: true },                                        // línea de corte
+];
+// Cotas: texto aparece en `at`
+const LABELS = [
+  { x: 780, y: 1290, t: "−3 cm", at: 7.2, size: 64 },
+  { x: 100, y: 1262, t: "ruedo actual", at: 5.4, size: 34 },
+  { x: 100, y: 1332, t: "corte", at: 6.9, size: 34 },
+];
+const END = { text: "ANTES → DESPUÉS", at: 10.5 };
+// ------------------------------------------------------------------------------
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("s");
+const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+// cuadrícula
+for (let x = 0; x <= 1080; x += 60) el("line", { x1: x, y1: 0, x2: x, y2: 1920, stroke: "#ffffff", "stroke-opacity": .07 });
+for (let y = 0; y <= 1920; y += 60) el("line", { x1: 0, y1: y, x2: 1080, y2: y, stroke: "#ffffff", "stroke-opacity": .07 });
+const title = el("text", { x: 540, y: 250, "text-anchor": "middle", "font-size": 84, "font-weight": 700 });
+const sub = el("text", { x: 540, y: 320, "text-anchor": "middle", "font-size": 38, opacity: .8 });
+title.textContent = TITLE.text; sub.textContent = TITLE.sub;
+const paths = LINES.map(l => { const p = el("path", { d: l.d, fill: "none", stroke: "#e8f1ff", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }); p._len = p.getTotalLength(); return p; });
+const labels = LABELS.map(l => { const t = el("text", { x: l.x, y: l.y, "font-size": l.size }); t.textContent = l.t; return t; });
+const end = el("text", { x: 540, y: 1650, "text-anchor": "middle", "font-size": 76, "font-weight": 700 }); end.textContent = END.text;
+const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 1 - Math.pow(1 - v, 3);
+window.render = function (t) {
+  const ta = clamp((t - TITLE.at) / .6); title.setAttribute("opacity", ta); sub.setAttribute("opacity", ta * .8);
+  LINES.forEach((l, i) => {
+    const p = paths[i], k = ease(clamp((t - l.at) / l.dur));
+    p.setAttribute("stroke-dasharray", l.dash ? "18 14" : p._len);
+    p.setAttribute("stroke-dashoffset", l.dash ? 0 : p._len * (1 - k));
+    p.setAttribute("opacity", k > 0 ? 1 : 0);
+    if (l.dash) p.setAttribute("stroke-opacity", k);
+  });
+  LABELS.forEach((l, i) => labels[i].setAttribute("opacity", ease(clamp((t - l.at) / .4))));
+  end.setAttribute("opacity", ease(clamp((t - END.at) / .5)));
+};
+window.render(0);
+</script></body></html>
