@@ -12,7 +12,7 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 | /dan-koe | tipográfico, minimal | referencia | 0 | 2026-12-17 | Del video de referencia |
 | /blueprint | técnico, líneas, plano | guardado | 1 | 2026-12-17 | Primer hallazgo. Evidencia: skills de Remotion lo listan; sin métricas de viralidad verificadas. Video de prueba: salidas/bajar-ruedo |
 
-| /three-3d (producto 3D con three.js) | 3d, producto, sastrería | guardado | 1 | 2026-12-17 | Pedido por Lorens. Video: salidas/cambio-bolsillos. Render con WebGL por CPU (~2 min) |
+| /three-3d (producto 3D con three.js) | 3d, producto, sastrería | guardado | 1 | 2026-12-17 | Pedido por Lorens. Videos: salidas/cambio-bolsillos (v1), salidas/cambio-bolsillos-v2 (con don Ancízar, sastrería María C y llamado a compartir). Render con WebGL por CPU (~2 min) |
 
 ## Pendientes (candidatos aún no presentados)
 - Kinetic typography con aura (texto que reacciona a la voz)
