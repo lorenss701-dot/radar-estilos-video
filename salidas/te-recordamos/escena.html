@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1b1712}
+  canvas{position:absolute;left:0;top:0;z-index:0}
+  .ui{position:absolute;z-index:5}
+  #hdr{left:64px;right:64px;top:120px;padding:26px 34px 30px;border-radius:30px;background:rgba(246,241,231,.94);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  #hdr .lab{font:700 28px "DejaVu Sans Mono",monospace;letter-spacing:4px;color:#3a332b}
+  #hdr .lab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e8692b;margin-right:12px;vertical-align:1px}
+  #hdr h1{margin:8px 0 0;font:900 74px/1.02 "Inter Display","Inter",sans-serif;letter-spacing:-1px;color:#15110d}
+  #cap{left:50px;right:50px;bottom:430px;text-align:center;font:900 78px/1.12 "Inter Display","Inter",sans-serif;color:#fff;letter-spacing:-.5px;text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 30px rgba(0,0,0,.6)}
+  #cap span{display:inline-block;margin:0 8px;padding:0 10px;border-radius:14px}
+  #cap span.on{background:#e8692b;color:#fff;transform:scale(1.07);text-shadow:none}
+  #svg{position:absolute;left:0;top:0;z-index:4}
+  .call{position:absolute;z-index:5;padding:12px 22px;border-radius:40px;background:rgba(246,241,231,.95);font:800 32px "Inter Display","Inter",sans-serif;color:#15110d;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+  .call b{color:#e8692b}
+  #brand{left:70px;right:70px;top:150px;padding:40px 30px 44px;border-radius:40px;background:rgba(246,241,231,.96);text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+  #brand .m{font:700 30px "DejaVu Sans Mono",monospace;letter-spacing:6px;color:#e8692b}
+  #brand h1{margin:6px 0 0;font:900 104px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px}
+  #brand h2{margin:4px 0 0;font:900 96px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px}
+  #brand hr{border:0;height:3px;background:#15110d;opacity:.12;margin:26px 60px}
+  #brand p{margin:14px 0 0;font:600 40px "Inter Display","Inter",sans-serif;color:#3a332b}
+  #share{left:70px;right:70px;top:170px;padding:40px 30px 46px;border-radius:40px;background:#e8692b;text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+  #share .q{font:800 42px/1.2 "Inter Display","Inter",sans-serif}
+  #share h1{margin:18px 0 0;font:900 92px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px;color:#fff}
+  .call.ok{background:#1f9d55;color:#fff}.call.ok b{color:#fff}
+  .glass{position:absolute;z-index:6;left:80px;right:80px;border-radius:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  #panel{top:350px;padding:30px 34px}
+  #panel .ttl{font:700 26px "DejaVu Sans Mono",monospace;letter-spacing:4px;color:#3a332b;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:22px;padding:14px 0;font:800 50px "Inter Display","Inter",sans-serif;color:#15110d;border-top:1.5px solid rgba(0,0,0,.08)}
+  .row:first-of-type{border-top:0}
+  .tick{width:58px;height:58px;border-radius:50%;border:4px solid #15110d;display:grid;place-items:center;flex:none}
+  .tick.on{background:#e8692b;border-color:#e8692b}
+  .tick svg{width:34px;height:34px}
+  #big{left:60px;right:60px;top:330px;padding:30px 0 36px;border-radius:40px;background:rgba(20,15,10,.5);backdrop-filter:blur(10px);text-align:center;font:900 110px/0.98 "Inter Display","Inter",sans-serif;letter-spacing:-3px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+  #big em{font-style:normal;color:#ffb27a}
+
+  #tk{top:470px;padding:34px 40px 40px;text-align:center}
+  #tk .lb,#ficha .lb{font:700 28px "DejaVu Sans Mono",monospace;letter-spacing:6px;color:#3a332b}
+  #tk .num{position:relative;display:inline-block;font:900 230px/1 "Inter Display","Inter",sans-serif;letter-spacing:-8px;color:#15110d;margin-top:8px}
+  #tk .num i{position:absolute;left:-10px;top:52%;height:22px;border-radius:11px;background:#e8692b;width:0}
+  #tk .no{margin-top:14px;font:900 78px/1 "Inter Display","Inter",sans-serif;color:#e8692b;letter-spacing:-1.5px}
+  #ficha{top:330px;padding:30px 36px 18px}
+  #ficha .hd{display:flex;gap:24px;align-items:center;padding-bottom:20px;border-bottom:2px solid rgba(0,0,0,.08)}
+  #ficha .av{width:96px;height:96px;border-radius:50%;background:#e8692b;display:grid;place-items:center}
+  #ficha .av svg{width:64px;height:64px}
+  #ficha b{display:block;font:900 54px "Inter Display","Inter",sans-serif;color:#15110d;margin-top:4px}
+  .fr{padding:20px 0;border-bottom:1.5px solid rgba(0,0,0,.07)}
+  .fr:last-child{border-bottom:0}
+  .fr .k{display:block;font:700 26px "DejaVu Sans Mono",monospace;letter-spacing:3px;color:#7a6e60;text-transform:uppercase}
+  .fr .v{display:flex;align-items:center;gap:16px;margin-top:6px;font:800 46px "Inter Display","Inter",sans-serif;color:#15110d}
+  .sw{width:56px;height:56px;border-radius:14px;background:repeating-linear-gradient(45deg,#4f74a8 0 5px,#6b8fc2 5px 9px);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+  #wb{top:330px;padding:36px 40px 40px;text-align:center}
+  #wb .em{font-size:110px;line-height:1}
+  #wb h2{margin:10px 0 0;font:900 88px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px;color:#15110d}
+  #wb .chip{display:inline-block;margin-top:24px;padding:12px 26px;border-radius:30px;background:#1f9d55;color:#fff;font:800 34px "Inter Display","Inter",sans-serif}
+  #wb p{margin:22px 0 0;font:800 46px/1.15 "Inter Display","Inter",sans-serif;color:#3a332b}
+  #panel{top:330px}
+</style></head>
+<body>
+<div id="hdr" class="ui"><div class="lab"><i></i><span id="hl"></span></div><h1 id="ht"></h1></div>
+<svg id="svg" width="1080" height="1920"></svg>
+<div id="calls"></div>
+<div id="tk" class="glass"><div class="lb">TURNO</div><div class="num"><span>#0472</span><i id="strike"></i></div><div class="no" id="tkno">No eres un número</div></div>
+<div id="ficha" class="glass"><div class="hd"><div class="av"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7.5" fill="#fff"/><path d="M6 36c1.5-8 7-12 14-12s12.5 4 14 12z" fill="#fff"/></svg></div><div><div class="lb">FICHA DEL CLIENTE</div><b>Cliente frecuente</b></div></div>
+ <div class="fr" id="f0"><span class="k">Medidas</span><span class="v">Pecho 98 · Cintura 84 · Largo 102 cm</span></div>
+ <div class="fr" id="f1"><span class="k">Tela que te gusta</span><span class="v"><i class="sw"></i>Lino azul</span></div>
+ <div class="fr" id="f2"><span class="k">Último arreglo</span><span class="v">Ruedo de pantalón</span></div></div>
+<div id="wb" class="glass"><div class="em">👋</div><h2>¡Bienvenido de nuevo!</h2><div class="chip" id="wchip">✓ Tu ficha ya está abierta</div><p id="wsub">Don Ancízar ya sabe cómo te gusta</p></div>
+<div id="panel" class="glass"><div class="ttl">COMO TE GUSTA</div><div id="rows"></div></div>
+<div id="cap" class="ui"></div>
+<div id="brand" class="ui"><div class="m" id="b0">TU ROPA</div><h1 id="b1">A TU MEDIDA</h1><hr id="b2"><div class="m" id="b3">SASTRERÍA</div><h2 id="b4">MARÍA C</h2><p id="b5">Don Ancízar te atiende</p></div>
+<div id="share" class="ui"><div class="q">¿Buscas un sastre de confianza?</div><h1 id="s1">COMPARTE ESTE VIDEO →</h1><div class="q" style="margin-top:14px">con quien lo necesite</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const WORDS = [{"w": "En", "s": 0.0, "e": 0.16}, {"w": "la", "s": 0.2, "e": 0.24}, {"w": "sastrería", "s": 0.32, "e": 0.88}, {"w": "María", "s": 1.0, "e": 1.28}, {"w": "C", "s": 1.36, "e": 1.6}, {"w": "no", "s": 1.92, "e": 2.08}, {"w": "eres", "s": 2.16, "e": 2.4}, {"w": "un", "s": 2.44, "e": 2.48}, {"w": "número.", "s": 2.56, "e": 3.2}, {"w": "Guardamos", "s": 3.44, "e": 3.84}, {"w": "tus", "s": 3.88, "e": 4.0}, {"w": "medidas,", "s": 4.08, "e": 4.8}, {"w": "la", "s": 4.84, "e": 4.88}, {"w": "tela", "s": 4.96, "e": 5.12}, {"w": "que", "s": 5.2, "e": 5.28}, {"w": "te", "s": 5.32, "e": 5.36}, {"w": "gusta", "s": 5.44, "e": 5.84}, {"w": "y", "s": 6.0, "e": 6.08}, {"w": "tu", "s": 6.16, "e": 6.32}, {"w": "último", "s": 6.36, "e": 6.72}, {"w": "arreglo.", "s": 6.76, "e": 7.28}, {"w": "Así,", "s": 7.68, "e": 8.32}, {"w": "cuando", "s": 8.36, "e": 8.56}, {"w": "vuelves,", "s": 8.64, "e": 9.28}, {"w": "don", "s": 9.36, "e": 9.44}, {"w": "Ancízar", "s": 9.52, "e": 9.92}, {"w": "ya", "s": 10.0, "e": 10.08}, {"w": "sabe", "s": 10.16, "e": 10.4}, {"w": "cómo", "s": 10.48, "e": 10.64}, {"w": "te", "s": 10.72, "e": 10.8}, {"w": "gusta:", "s": 10.88, "e": 11.6}, {"w": "el", "s": 11.68, "e": 11.76}, {"w": "largo", "s": 11.8, "e": 12.0}, {"w": "exacto,", "s": 12.08, "e": 12.88}, {"w": "el", "s": 12.92, "e": 12.96}, {"w": "ajuste", "s": 13.04, "e": 13.36}, {"w": "cómodo", "s": 13.44, "e": 13.84}, {"w": "y", "s": 14.0, "e": 14.04}, {"w": "la", "s": 14.08, "e": 14.16}, {"w": "entrega", "s": 14.28, "e": 14.64}, {"w": "a", "s": 14.68, "e": 14.72}, {"w": "tiempo.", "s": 14.8, "e": 15.28}, {"w": "Tu", "s": 15.68, "e": 15.76}, {"w": "ropa,", "s": 15.84, "e": 16.48}, {"w": "siempre", "s": 16.56, "e": 16.88}, {"w": "a", "s": 16.92, "e": 16.96}, {"w": "tu", "s": 17.0, "e": 17.04}, {"w": "medida.", "s": 17.12, "e": 17.52}, {"w": "Comparte", "s": 18.0, "e": 18.4}, {"w": "este", "s": 18.48, "e": 18.56}, {"w": "video", "s": 18.64, "e": 18.96}, {"w": "con", "s": 19.04, "e": 19.12}, {"w": "alguien", "s": 19.2, "e": 19.44}, {"w": "que", "s": 19.52, "e": 19.6}, {"w": "busque", "s": 19.68, "e": 19.92}, {"w": "un", "s": 20.0, "e": 20.08}, {"w": "sastre", "s": 20.12, "e": 20.4}, {"w": "de", "s": 20.48, "e": 20.56}, {"w": "confianza.", "s": 20.64, "e": 21.44}];
+window.DURATION = 21.8;
+const W = 1080, H = 1920;
+// ---------------- utilidades ----------------
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sm = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const k = (t, a, d) => sm((t - a) / d), lerp = (a, b, x) => a + (b - a) * x;
+const fadeIO = (t, a, b, d = .3) => k(t, a, d) * (1 - k(t, b, d));
+function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return lerp(lerp(hash(xi, yi), hash(xi + 1, yi), u), lerp(hash(xi, yi + 1), hash(xi + 1, yi + 1), u), v) * 2 - 1; }
+const fbm = (x, y) => vnoise(x, y) * .65 + vnoise(x * 2.1 + 5, y * 2.1 + 3) * .35;
+// ---------------- render y post ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a221b);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.4;
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.01, 10);
+const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-0.7, 1.5, 0.5); key.target.position.set(0, 0, -0.1);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -0.9, right: 0.9, top: 0.9, bottom: -0.9, near: 0.1, far: 4 });
+key.shadow.bias = -0.0003; key.shadow.normalBias = 0.0015; scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xbcd4ff, 0.5); fill.position.set(1, 0.8, 0.4); scene.add(fill);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+const bokeh = new BokehPass(scene, cam, { focus: 0.3, aperture: 0.02, maxblur: 0.009 }); composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.5, 0.95));
+composer.addPass(new OutputPass());
+const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv;
+    float r(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)))*43758.5453); }
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); float n = r(vUv*vec2(1080.0,1920.0) + time*61.0) - 0.5;
+      c.rgb += n*0.035; float d = distance(vUv, vec2(0.5)); c.rgb *= mix(1.0, smoothstep(0.95, 0.35, d), 0.45); gl_FragColor = c; }` });
+composer.addPass(grain);
+// ---------------- texturas procedurales ----------------
+function makeCanvas(n, draw) { const c = document.createElement('canvas'); c.width = c.height = n; draw(c.getContext('2d'), n); return c; }
+function normalFromHeight(hc, strength) {
+  const n = hc.width, g = hc.getContext('2d'), d = g.getImageData(0, 0, n, n).data; const out = document.createElement('canvas'); out.width = out.height = n;
+  const og = out.getContext('2d'), img = og.createImageData(n, n), o = img.data; const h = (x, y) => d[(((y + n) % n) * n + ((x + n) % n)) * 4] / 255;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = (h(x + 1, y) - h(x - 1, y)) * strength, dy = (h(x, y + 1) - h(x, y - 1)) * strength; const l = Math.hypot(dx, dy, 1), i = (y * n + x) * 4;
+    o[i] = (-dx / l * .5 + .5) * 255; o[i + 1] = (dy / l * .5 + .5) * 255; o[i + 2] = (1 / l * .5 + .5) * 255; o[i + 3] = 255; }
+  og.putImageData(img, 0, 0); return out;
+}
+function tex(canvas, color, rep) { const t = new THREE.CanvasTexture(canvas); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.repeat.set(rep, rep); return t; }
+function twill(n, pitch, base, light, dark, slub) {
+  const hc = makeCanvas(n, (g) => { g.fillStyle = '#808080'; g.fillRect(0, 0, n, n); g.lineWidth = pitch * .55;
+    for (let i = -n; i < 2 * n; i += pitch) { g.strokeStyle = '#d0d0d0'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + n * .6, n); g.stroke(); }
+    for (let i = 0; i < n * 3; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .25})`; g.fillRect(rnd() * n, rnd() * n, 1, 2 + rnd() * 4); } });
+  const cc = makeCanvas(n, (g) => { g.fillStyle = base; g.fillRect(0, 0, n, n); g.lineWidth = pitch * .42;
+    for (let i = -n; i < 2 * n; i += pitch) { g.strokeStyle = light; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + n * .6, n); g.stroke(); }
+    for (let x = 0; x < n; x += 2) { g.fillStyle = `rgba(255,255,255,${rnd() * slub})`; g.fillRect(x, 0, 2, n); }
+    for (let i = 0; i < n * 4; i++) { g.fillStyle = rnd() > .5 ? light : dark; g.globalAlpha = rnd() * .25; g.fillRect(rnd() * n, rnd() * n, 1 + rnd() * 2, 1 + rnd() * 2); } g.globalAlpha = 1; });
+  return { color: cc, height: hc };
+}
+const den = twill(1024, 11, '#1c355c', 'rgba(118,148,190,.42)', 'rgba(8,16,34,.85)', .05);
+const denimMap = tex(den.color, true), denimNrm = tex(normalFromHeight(den.height, 2.2), false);
+const dri = twill(512, 7, '#ebe3d1', 'rgba(255,255,250,.7)', 'rgba(170,155,125,.5)', .05);
+const drillMap = tex(dri.color, true), drillNrm = tex(normalFromHeight(dri.height, 1.6), false);
+const stainedC = makeCanvas(512, (g, n) => { g.drawImage(dri.color, 0, 0); for (let i = 0; i < 14; i++) { const x = rnd() * n, y = rnd() * n, r = 25 + rnd() * 70; const gr = g.createRadialGradient(x, y, 3, x, y, r); gr.addColorStop(0, 'rgba(110,80,40,.55)'); gr.addColorStop(1, 'rgba(110,80,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, n, n); }
+  g.fillStyle = 'rgba(60,50,40,.18)'; g.fillRect(0, 0, n, n); });
+const stainedMap = tex(stainedC, true);
+const matC = makeCanvas(2048, (g, n) => { g.fillStyle = '#1d5544'; g.fillRect(0, 0, n, n); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .04})`; g.fillRect(rnd() * n, rnd() * n, 2, 2); }
+  const px = n / 140; for (let i = 0; i <= 140; i++) { const major = i % 5 === 0; g.fillStyle = major ? 'rgba(170,225,195,.55)' : 'rgba(150,210,180,.25)'; const w = major ? 2.2 : 1.1; g.fillRect(i * px, 0, w, n); g.fillRect(0, i * px, n, w); }
+  g.fillStyle = 'rgba(190,235,210,.7)'; g.font = '16px DejaVu Sans'; for (let i = 0; i <= 140; i += 10) { g.fillText(String(i), i * px + 3, 18); g.fillText(String(i), 3, i * px - 3); } });
+const matMap = tex(matC, true);
+const woodC = makeCanvas(1024, (g, n) => { g.fillStyle = '#6b4a2f'; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y++) { const v = fbm(1, y / 22) * .5 + Math.sin(y / 9 + fbm(3, y / 60) * 6) * .3; g.fillStyle = v > 0 ? `rgba(160,115,70,${v * .5})` : `rgba(40,25,12,${-v * .6})`; g.fillRect(0, y, n, 1); }
+  for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(20,10,5,${rnd() * .2})`; g.fillRect(rnd() * n, rnd() * n, 6 + rnd() * 30, 1); } });
+const woodMap = tex(woodC, true); woodMap.repeat.set(2, 2);
+// ---------------- tela con volumen (malla sobre SDF) ----------------
+function inPoly(p, x, y) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function nearest(polys, x, y) { let best = 1e9, bx = 0, by = 0; for (const p of polys) for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [ax, ay] = p[j], [cx, cy] = p[i]; const dx = cx - ax, dy = cy - ay; const L = dx * dx + dy * dy || 1e-9;
+  const s = clamp(((x - ax) * dx + (y - ay) * dy) / L); const qx = ax + dx * s, qy = ay + dy * s, d = Math.hypot(x - qx, y - qy); if (d < best) { best = d; bx = qx; by = qy; } } return [best, bx, by]; }
+function sdf(polys, x, y) { const ins = inPoly(polys[0], x, y) && !polys.slice(1).some(h => inPoly(h, x, y)); const [d, bx, by] = nearest(polys, x, y); return [ins ? d : -d, bx, by]; }
+// polys: [exterior, ...huecos] en metros (x, y2) con z = -y2. extra(x,y2,d) -> [altura extra, oscurecimiento]
+function makeCloth(polys, o) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of polys[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const st = o.step, nx = Math.ceil((x1 - x0) / st) + 3, ny = Math.ceil((y1 - y0) / st) + 3; x0 -= st; y0 -= st;
+  const pos = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), col = new Float32Array(nx * ny * 3), dd = new Float32Array(nx * ny);
+  const hf = (x, y, d) => { if (d <= 0) return [0, 1]; let h = o.thick * sm(d / o.edge); let ao = 1 - .45 * (1 - sm(d / (o.edge * 1.6)));
+    h += o.noise * fbm(x / o.nf, y / o.nf) * sm(d / o.edge); if (o.extra) { const [eh, ea] = o.extra(x, y, d); h += eh; ao *= ea; } return [Math.max(h, 0.0004), ao]; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const id = j * nx + i; let x = x0 + i * st, y = y0 + j * st; const [d, bx, by] = sdf(polys, x, y); dd[id] = d;
+    if (d <= 0) { x = bx; y = by; } const [h, ao] = hf(x, y, d); pos.set([x, h, -y], id * 3); uv.set([x / o.uvs, y / o.uvs], id * 2); col.set([ao, ao, ao], id * 3); }
+  const idx = []; for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
+    if (dd[a] > 0 || dd[b] > 0 || dd[c] > 0) idx.push(a, b, c); if (dd[b] > 0 || dd[c] > 0 || dd[d] > 0) idx.push(b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, o.mat); m.castShadow = true; m.receiveShadow = true;
+  m.userData.heightAt = (x, y) => { const [d] = sdf(polys, x, y); return hf(x, y, d)[0]; }; return m;
+}
+
+
+
+const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" style="width:30px;height:30px;vertical-align:-5px;margin-right:8px"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pw(t, pts) { if (t <= pts[0][0]) return pts[0].slice(1); for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const a = pts[i - 1], b = pts[i], x = sm((t - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], x)); } return pts[pts.length - 1].slice(1); }
+const tgt = new THREE.Vector3();
+function camAt(t, apm = 0.6) { const [px, py, pz, tx, ty, tz, ap] = pw(t, KEYS.map(a => [a[0], ...a[1], ...a[2], a[3]])); cam.position.set(px + Math.sin(t * .5) * .01, py + Math.sin(t * .4) * .006, pz); tgt.set(tx, ty, tz); cam.lookAt(tgt); cam.updateMatrixWorld();
+  bokeh.uniforms.focus.value = cam.position.distanceTo(tgt); bokeh.uniforms.aperture.value = ap * apm; }
+const add = (m, cast = true, rec = true) => { m.castShadow = cast; m.receiveShadow = rec; scene.add(m); return m; };
+const bx = (w, h, d, m, x, y, z, r = 0.006) => { const b = add(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m)); b.position.set(x, y, z); return b; };
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xdedede, metalness: 1, roughness: .15 });
+function fabric(base, light, dark, pitch = 6, sheen = 0x888888) { const f = twill(512, pitch, base, light, dark, .05); return new THREE.MeshPhysicalMaterial({ map: tex(f.color, true), normalMap: tex(normalFromHeight(f.height, 1.6), false), normalScale: new THREE.Vector2(.7, .7), roughness: .88, sheen: .4, sheenColor: new THREE.Color(sheen), sheenRoughness: .6, vertexColors: true, side: THREE.DoubleSide }); }
+
+// ---------------- mesa del sastre ----------------
+scene.background = new THREE.Color(0x1d1712); renderer.toneMappingExposure = 0.95;
+const table = add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.MeshPhysicalMaterial({ map: woodMap, roughness: .5, clearcoat: .5 })), false, true); table.rotation.x = -Math.PI / 2;
+const mat = add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.003, 0.62), new THREE.MeshStandardMaterial({ map: matMap, roughness: .7 })), false, true); mat.position.y = 0.0015;
+key.position.set(-0.6, 1.4, 0.5); key.target.position.set(0, 0, 0); key.intensity = 2.6; Object.assign(key.shadow.camera, { left: -0.7, right: 0.7, top: 0.7, bottom: -0.7, near: 0.2, far: 3 }); key.shadow.camera.updateProjectionMatrix();
+const lamp = new THREE.SpotLight(0xffd8a8, 4, 3, 0.7, 0.6, 1.4); lamp.position.set(0.4, 0.9, -0.3); lamp.target.position.set(0, 0, 0.05); scene.add(lamp, lamp.target);
+const rect = (w, h) => [[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2]];
+function swatch(m, w, h, x, z, r, th = 0.004) { const c = makeCloth([rect(w, h)], { step: 0.004, thick: th, edge: 0.012, noise: 0.002, nf: 0.03, uvs: 0.08, mat: m }); c.position.set(x, 0.003, z); c.rotation.y = r; scene.add(c); return c; }
+const fabS = (base, light, dark, p) => { const f = twill(512, p, base, light, dark, .02); return new THREE.MeshStandardMaterial({ map: tex(f.color, true), normalMap: tex(normalFromHeight(f.height, 1.6), false), roughness: .9, side: THREE.DoubleSide }); };
+const lino = fabS('#3f63a0', 'rgba(140,170,220,.35)', 'rgba(20,40,80,.5)', 4);
+swatch(fabS('#7d7f85', 'rgba(220,220,230,.3)', 'rgba(20,20,25,.5)', 4), 0.15, 0.11, 0.0, -0.15, 0.25);
+swatch(fabS('#d9c9a8', 'rgba(255,250,235,.5)', 'rgba(120,100,70,.4)', 5), 0.15, 0.11, 0.17, -0.1, -0.2);
+const linoS = swatch(lino, 0.16, 0.12, -0.19, -0.09, -0.12, 0.005);
+// pantalón doblado (jean) con tiza en el ruedo
+const pantsM = new THREE.MeshPhysicalMaterial({ map: denimMap, normalMap: denimNrm, roughness: .9, vertexColors: true, side: THREE.DoubleSide });
+const folded = makeCloth([rect(0.2, 0.3)], { step: 0.005, thick: 0.03, edge: 0.02, noise: 0.003, nf: 0.05, uvs: 0.25, mat: pantsM }); folded.position.set(0.25, 0.003, 0.14); folded.rotation.y = 0.15; scene.add(folded);
+const chalk = add(new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.0015, 0.003), new THREE.MeshBasicMaterial({ color: 0xf4f1ea })), false, false); chalk.position.set(0.0, 0.034, 0.12); folded.add(chalk); chalk.position.set(0, 0.034, 0.12);
+// cinta métrica amarilla
+const tapeC = document.createElement('canvas'); tapeC.width = 2048; tapeC.height = 64; { const g = tapeC.getContext('2d'); g.fillStyle = '#f2c230'; g.fillRect(0, 0, 2048, 64); g.fillStyle = '#1a1a1a'; for (let i = 0; i <= 150; i++) { const x = i * 2048 / 150; g.fillRect(x, 0, 2, i % 10 === 0 ? 26 : i % 5 === 0 ? 18 : 10); if (i % 10 === 0) { g.font = 'bold 22px DejaVu Sans'; g.fillText(String(i), x + 4, 52); } } }
+{ const N = 160, pos = [], uv = [], idx = []; for (let i = 0; i <= N; i++) { const s = i / N, x = -0.42 + 0.84 * s, z = 0.2 + 0.06 * Math.sin(s * 7), dz = 0.06 * 7 / 0.84 * Math.cos(s * 7); const l = Math.hypot(1, dz), nx = -dz / l, nz = 1 / l;
+    for (const e of [-1, 1]) { pos.push(x + nx * 0.011 * e, 0.0045 + 0.0015 * Math.sin(s * 23), z + nz * 0.011 * e); uv.push(s, e > 0 ? 0 : 1); } if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const t = new THREE.CanvasTexture(tapeC); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: .45, side: THREE.DoubleSide })), true, true); }
+// carrete de hilo, tiza y tijeras sencillas
+{ const sp = add(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.045, 32), new THREE.MeshStandardMaterial({ color: 0xc0392b, roughness: .6 }))); sp.position.set(-0.33, 0.0225, -0.2);
+  for (const y of [0.002, 0.043]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.027, 0.004, 32), new THREE.MeshPhysicalMaterial({ color: 0xd6b88a, roughness: .5 }))); c.position.set(-0.33, y, -0.2); }
+  const ch = add(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.008, 0.05), new THREE.MeshStandardMaterial({ color: 0xf0ede4, roughness: .9 }))); ch.position.set(0.36, 0.004, -0.2); ch.rotation.y = 0.5;
+  const bl = new THREE.MeshPhysicalMaterial({ color: 0xd9d9d9, metalness: 1, roughness: .2 }), hd = new THREE.MeshPhysicalMaterial({ color: 0x111111, roughness: .4, clearcoat: 1 });
+  const sc = new THREE.Group(); for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.003, 0.012), bl); b.position.set(0.08, 0.004 + (s > 0 ? 0.003 : 0), 0); b.rotation.y = s * 0.08; const r = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.005, 10, 24), hd); r.rotation.x = Math.PI / 2; r.position.set(-0.025, 0.006, s * 0.022); sc.add(b, r); }
+  sc.traverse(m => m.castShadow = true); sc.position.set(-0.05, 0.004, 0.37); sc.rotation.y = 0.4; scene.add(sc); }
+// ---------------- tiempos ----------------
+const KEYS = [[0, [0, 0.8, 0.75], [0, 0, -0.05], .04], [3.2, [0.04, 0.76, 0.72], [0, 0, -0.05], .04],
+  [3.9, [0.02, 0.36, 0.62], [-0.02, 0, 0.05], .025], [4.8, [-0.02, 0.35, 0.6], [-0.04, 0, 0.05], .025],
+  [5.2, [-0.17, 0.36, 0.3], [-0.19, 0, -0.22], .025], [6.2, [-0.19, 0.35, 0.29], [-0.19, 0, -0.22], .025],
+  [6.6, [0.27, 0.38, 0.55], [0.25, 0.02, 0.0], .025], [7.5, [0.29, 0.37, 0.54], [0.25, 0.02, 0.0], .025],
+  [8.2, [0, 0.8, 0.72], [0, 0, -0.05], .04], [11.5, [-0.05, 0.76, 0.7], [0, 0, -0.05], .04],
+  [12.2, [0.12, 0.5, 0.6], [0.05, 0, -0.08], .03], [15.3, [-0.1, 0.5, 0.6], [-0.05, 0, -0.1], .03],
+  [16.0, [0, 0.95, 0.65], [0, 0, -0.05], .015], [21.8, [0.15, 0.92, 0.6], [0, 0, -0.05], .015]];
+const STEPS = [[3.4, 7.6, 'TE CONOCEMOS', 'Guardamos tu ficha'], [11.7, 15.45, 'SIN EXPLICAR DE NUEVO', 'Así te gusta']];
+const CALLS = [];
+
+const svg = document.getElementById('svg'), callsEl = document.getElementById('calls');
+const callEls = CALLS.map(c => { const d = document.createElement('div'); d.className = 'call ' + (c[6] || ''); callsEl.appendChild(d); const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', '#f6f1e7'); l.setAttribute('stroke-width', '3');
+  const cc = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); cc.setAttribute('r', '9'); cc.setAttribute('fill', c[6] === 'red' ? '#ff3b30' : c[6] === 'ok' ? '#1f9d55' : '#e8692b'); cc.setAttribute('stroke', '#f6f1e7'); cc.setAttribute('stroke-width', '4'); svg.append(l, cc); return { d, l, c: cc }; });
+const CHUNKS = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const end = /[.,:;?]$/.test(w.w) || cur.length >= 3; if (end || i === WORDS.length - 1) { CHUNKS.push(cur); cur = []; } }); }
+const disp = w => w.replace(/[.:;]$/, '');
+const capEl = document.getElementById('cap'), hdr = document.getElementById('hdr'), hl = document.getElementById('hl'), ht = document.getElementById('ht');
+function uiCommon(t) {
+  const st = STEPS.find(s => t >= s[0] && t < s[1] + 0.05); hdr.style.opacity = st ? 1 : 0; if (st) { hl.textContent = st[2]; ht.textContent = st[3]; }
+  let ch = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1]; if (t >= c[0].s - .05 && t < (nx ? Math.min(nx[0].s - .05, c[c.length - 1].e + .6) : c[c.length - 1].e + .6)) ch = c; }
+  capEl.innerHTML = ch ? ch.map(w => `<span class="${t >= w.s - .03 && t < w.e + .08 ? 'on' : ''}">${disp(w.w)}</span>`).join(' ') : '';
+  const v = new THREE.Vector3(); CALLS.forEach((c, i) => { const o = fadeIO(t, c[0], c[1], .25), e = callEls[i]; e.d.style.opacity = o; e.l.style.opacity = o; e.c.style.opacity = o; if (o <= 0) return;
+    v.copy(c[2]()).project(cam); const ax = (v.x + 1) / 2 * W, ay = (1 - v.y) / 2 * H; const bx2 = clamp(ax + c[4], 40, W - 520), by = clamp(ay + c[5], 400, H - 640);
+    e.d.innerHTML = c[3]; e.d.style.left = bx2 + 'px'; e.d.style.top = by + 'px'; e.d.style.transform = `scale(${.85 + .15 * k(t, c[0], .3)})`;
+    const lx = bx2 + e.d.offsetWidth / 2, ly = by + (by > ay ? 0 : e.d.offsetHeight); e.l.setAttribute('x1', ax); e.l.setAttribute('y1', ay); e.l.setAttribute('x2', lx); e.l.setAttribute('y2', ly); e.c.setAttribute('cx', ax); e.c.setAttribute('cy', ay); });
+}
+function brandShare(t, B0, S0) { const br = fadeIO(t, B0, S0, .35); document.getElementById('brand').style.opacity = br;
+  ['b0', 'b1', 'b2', 'b3', 'b4', 'b5'].forEach((id, i) => { const e = document.getElementById(id); const a = k(t, B0 + i * 0.12, .3); e.style.opacity = a; e.style.transform = `translateY(${18 * (1 - a)}px)`; });
+  const sh = document.getElementById('share'); sh.style.opacity = k(t, S0 + .05, .35); const s1 = document.getElementById('s1'); s1.style.transform = `scale(${1 + (t > S0 + .4 ? .04 * Math.sin((t - S0 - .4) * 8) : 0)})`; }
+
+const SERV = [['Largo exacto', 11.8], ['Ajuste cómodo', 13.04], ['Entrega a tiempo', 14.28]]; const rowsEl = document.getElementById('rows');
+rowsEl.innerHTML = SERV.map(r => `<div class="row"><div class="tick">${TICK}</div>${r[0]}</div>`).join('');
+const $ = id => document.getElementById(id);
+function card(el, a, b) { const o = fadeIO(t0, a, b, .3); el.style.opacity = o; el.style.transform = `translateY(${30 * (1 - k(t0, a, .35))}px) scale(${.95 + .05 * k(t0, a, .35)})`; }
+let t0 = 0;
+function ui(t) { t0 = t; uiCommon(t);
+  card($('tk'), 0.0, 3.3); $('tk').style.opacity = fadeIO(t, -1, 3.3, .3); $('strike').style.width = (k(t, 1.9, .5) * 105) + '%'; $('tkno').style.opacity = k(t, 2.1, .3);
+  card($('ficha'), 3.45, 7.55); [4.08, 4.96, 6.36].forEach((a, i) => { const e = $('f' + i); const o = k(t, a - .2, .3); e.style.opacity = o; e.style.transform = `translateX(${40 * (1 - o)}px)`; });
+  card($('wb'), 7.68, 11.6); $('wchip').style.opacity = k(t, 8.4, .3); $('wsub').style.opacity = k(t, 9.36, .3);
+  card($('panel'), 11.65, 15.4); [...rowsEl.children].forEach((r, j) => { const on = t >= SERV[j][1]; r.firstChild.className = 'tick' + (on ? ' on' : ''); r.style.opacity = .35 + .65 * k(t, SERV[j][1] - .35, .3); r.firstChild.style.transform = `scale(${on ? 1 + .25 * Math.max(0, 1 - (t - SERV[j][1]) * 4) : 1})`; });
+  brandShare(t, 15.6, 17.95); }
+window.render = function (t) {
+  camAt(t, 1.0); grain.uniforms.time.value = t;
+  lino.emissive.set(0xff8a3a); lino.emissiveIntensity = 0.25 * fadeIO(t, 4.96, 6.3, .25) * (0.6 + 0.4 * Math.sin(t * 8));
+  ui(t); composer.render();
+};
+
+await document.fonts.ready;
+window.render(0);
+</script></body></html>
