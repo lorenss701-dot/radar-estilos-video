@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1b1712}
+  canvas{position:absolute;left:0;top:0;z-index:0}
+  .ui{position:absolute;z-index:5}
+  #hdr{left:64px;right:64px;top:120px;padding:26px 34px 30px;border-radius:30px;background:rgba(246,241,231,.94);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  #hdr .lab{font:700 28px "DejaVu Sans Mono",monospace;letter-spacing:4px;color:#3a332b}
+  #hdr .lab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e8692b;margin-right:12px;vertical-align:1px}
+  #hdr h1{margin:8px 0 0;font:900 74px/1.02 "Inter Display","Inter",sans-serif;letter-spacing:-1px;color:#15110d}
+  #cap{left:50px;right:50px;bottom:430px;text-align:center;font:900 78px/1.12 "Inter Display","Inter",sans-serif;color:#fff;letter-spacing:-.5px;text-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 30px rgba(0,0,0,.6)}
+  #cap span{display:inline-block;margin:0 8px;padding:0 10px;border-radius:14px}
+  #cap span.on{background:#e8692b;color:#fff;transform:scale(1.07);text-shadow:none}
+  #svg{position:absolute;left:0;top:0;z-index:4}
+  .call{position:absolute;z-index:5;padding:12px 22px;border-radius:40px;background:rgba(246,241,231,.95);font:800 32px "Inter Display","Inter",sans-serif;color:#15110d;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.35)}
+  .call b{color:#e8692b}
+  #brand{left:70px;right:70px;top:150px;padding:40px 30px 44px;border-radius:40px;background:rgba(246,241,231,.96);text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+  #brand .m{font:700 30px "DejaVu Sans Mono",monospace;letter-spacing:6px;color:#e8692b}
+  #brand h1{margin:6px 0 0;font:900 104px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px}
+  #brand h2{margin:4px 0 0;font:900 96px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px}
+  #brand hr{border:0;height:3px;background:#15110d;opacity:.12;margin:26px 60px}
+  #brand p{margin:14px 0 0;font:600 40px "Inter Display","Inter",sans-serif;color:#3a332b}
+  #share{left:70px;right:70px;top:170px;padding:40px 30px 46px;border-radius:40px;background:#e8692b;text-align:center;color:#15110d;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+  #share .q{font:800 42px/1.2 "Inter Display","Inter",sans-serif}
+  #share h1{margin:18px 0 0;font:900 92px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px;color:#fff}
+  .call.ok{background:#1f9d55;color:#fff}.call.ok b{color:#fff}
+  .glass{position:absolute;z-index:6;left:80px;right:80px;border-radius:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.4);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  #panel{top:350px;padding:30px 34px}
+  #panel .ttl{font:700 26px "DejaVu Sans Mono",monospace;letter-spacing:4px;color:#3a332b;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:22px;padding:14px 0;font:800 50px "Inter Display","Inter",sans-serif;color:#15110d;border-top:1.5px solid rgba(0,0,0,.08)}
+  .row:first-of-type{border-top:0}
+  .tick{width:58px;height:58px;border-radius:50%;border:4px solid #15110d;display:grid;place-items:center;flex:none}
+  .tick.on{background:#e8692b;border-color:#e8692b}
+  .tick svg{width:34px;height:34px}
+  #big{left:60px;right:60px;top:330px;padding:30px 0 36px;border-radius:40px;background:rgba(20,15,10,.5);backdrop-filter:blur(10px);text-align:center;font:900 110px/0.98 "Inter Display","Inter",sans-serif;letter-spacing:-3px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+  #big em{font-style:normal;color:#ffb27a}
+
+  .call.red{background:#d8342b;color:#fff}.call.red b{color:#ffe08a}
+  .call{font-size:36px}
+  #bad,#good{top:330px;padding:30px 36px;display:flex;align-items:center;gap:28px}
+  #bad .ic,#good .ic{flex:none;width:100px;height:100px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:900 60px sans-serif}
+  #bad .ic{background:#d8342b}#good .ic{background:#1f9d55}
+  #bad h3,#good h3{margin:0;font:800 60px/1.1 "Inter Display","Inter",sans-serif;color:#15110d}#bad b{color:#d8342b}#good b{color:#1f9d55}
+  #bad small{font-size:44px;color:#3a332b}
+</style></head>
+<body>
+<div id="hdr" class="ui"><div class="lab"><i></i><span id="hl"></span></div><h1 id="ht"></h1></div>
+<svg id="svg" width="1080" height="1920"></svg>
+<div id="calls"></div>
+<div id="bad" class="glass"><div class="ic">✕</div><h3>Da <b>mala impresión</b><br><small>aunque trabajes bien</small></h3></div>
+<div id="good" class="glass"><div class="ic">✓</div><h3>Bien presentado,<br><b>se nota el oficio</b></h3></div>
+<div id="cap" class="ui"></div>
+<div id="brand" class="ui"><div class="m" id="b0">DOTACIONES</div><h1 id="b1">A LA MEDIDA</h1><hr id="b2"><div class="m" id="b3">SASTRERÍA</div><h2 id="b4">MARÍA C</h2><p id="b5">Para empresas y trabajadores</p></div>
+<div id="share" class="ui"><div class="q">¿Alguien usa uniforme de trabajo?</div><h1 id="s1">COMPARTE ESTE VIDEO →</h1></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const WORDS = [{"w": "Tu", "s": 0.0, "e": 0.16}, {"w": "dotación", "s": 0.24, "e": 0.72}, {"w": "habla", "s": 0.8, "e": 1.04}, {"w": "de", "s": 1.12, "e": 1.2}, {"w": "tu", "s": 1.24, "e": 1.28}, {"w": "oficio.", "s": 1.36, "e": 2.08}, {"w": "Una", "s": 2.32, "e": 2.48}, {"w": "camisa", "s": 2.56, "e": 2.88}, {"w": "con", "s": 2.92, "e": 2.96}, {"w": "la", "s": 3.04, "e": 3.08}, {"w": "manga", "s": 3.12, "e": 3.36}, {"w": "larga,", "s": 3.44, "e": 4.0}, {"w": "el", "s": 4.08, "e": 4.16}, {"w": "ruedo", "s": 4.24, "e": 4.48}, {"w": "caído", "s": 4.56, "e": 5.04}, {"w": "o", "s": 5.12, "e": 5.2}, {"w": "el", "s": 5.24, "e": 5.28}, {"w": "logo", "s": 5.36, "e": 5.6}, {"w": "descosido", "s": 5.72, "e": 6.24}, {"w": "da", "s": 6.4, "e": 6.56}, {"w": "mala", "s": 6.64, "e": 6.8}, {"w": "impresión,", "s": 6.88, "e": 7.68}, {"w": "aunque", "s": 7.72, "e": 7.92}, {"w": "trabajes", "s": 7.96, "e": 8.4}, {"w": "bien.", "s": 8.44, "e": 8.72}, {"w": "Don", "s": 9.2, "e": 9.36}, {"w": "Ancízar", "s": 9.48, "e": 9.92}, {"w": "ajusta", "s": 10.04, "e": 10.4}, {"w": "la", "s": 10.44, "e": 10.48}, {"w": "talla,", "s": 10.56, "e": 11.12}, {"w": "sube", "s": 11.2, "e": 11.4}, {"w": "el", "s": 11.44, "e": 11.52}, {"w": "ruedo", "s": 11.6, "e": 11.92}, {"w": "y", "s": 12.0, "e": 12.08}, {"w": "asegura", "s": 12.2, "e": 12.56}, {"w": "el", "s": 12.6, "e": 12.64}, {"w": "logo.", "s": 12.8, "e": 13.04}, {"w": "Bien", "s": 13.52, "e": 13.68}, {"w": "presentado,", "s": 13.88, "e": 14.56}, {"w": "se", "s": 14.64, "e": 14.72}, {"w": "nota", "s": 14.8, "e": 15.04}, {"w": "el", "s": 15.08, "e": 15.12}, {"w": "oficio.", "s": 15.2, "e": 15.88}, {"w": "Ajustamos", "s": 16.16, "e": 16.56}, {"w": "dotaciones", "s": 16.68, "e": 17.12}, {"w": "para", "s": 17.2, "e": 17.28}, {"w": "empresas", "s": 17.4, "e": 17.76}, {"w": "y", "s": 17.8, "e": 17.84}, {"w": "trabajadores", "s": 17.88, "e": 18.56}, {"w": "en", "s": 18.64, "e": 18.72}, {"w": "la", "s": 18.76, "e": 18.8}, {"w": "sastrería", "s": 18.88, "e": 19.44}, {"w": "María", "s": 19.52, "e": 19.84}, {"w": "C.", "s": 19.92, "e": 20.16}, {"w": "Comparte", "s": 20.64, "e": 21.04}, {"w": "este", "s": 21.12, "e": 21.2}, {"w": "video", "s": 21.28, "e": 21.6}, {"w": "con", "s": 21.68, "e": 21.76}, {"w": "alguien", "s": 21.84, "e": 22.16}, {"w": "que", "s": 22.24, "e": 22.32}, {"w": "use", "s": 22.4, "e": 22.56}, {"w": "uniforme", "s": 22.8, "e": 23.08}, {"w": "de", "s": 23.12, "e": 23.2}, {"w": "trabajo.", "s": 23.28, "e": 23.92}];
+window.DURATION = 24.1;
+const W = 1080, H = 1920;
+// ---------------- utilidades ----------------
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const sm = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const k = (t, a, d) => sm((t - a) / d), lerp = (a, b, x) => a + (b - a) * x;
+const fadeIO = (t, a, b, d = .3) => k(t, a, d) * (1 - k(t, b, d));
+function hash(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  return lerp(lerp(hash(xi, yi), hash(xi + 1, yi), u), lerp(hash(xi, yi + 1), hash(xi + 1, yi + 1), u), v) * 2 - 1; }
+const fbm = (x, y) => vnoise(x, y) * .65 + vnoise(x * 2.1 + 5, y * 2.1 + 3) * .35;
+// ---------------- render y post ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a221b);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.4;
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.01, 10);
+const key = new THREE.DirectionalLight(0xfff1dc, 2.4); key.position.set(-0.7, 1.5, 0.5); key.target.position.set(0, 0, -0.1);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -0.9, right: 0.9, top: 0.9, bottom: -0.9, near: 0.1, far: 4 });
+key.shadow.bias = -0.0003; key.shadow.normalBias = 0.0015; scene.add(key, key.target);
+const fill = new THREE.DirectionalLight(0xbcd4ff, 0.5); fill.position.set(1, 0.8, 0.4); scene.add(fill);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+const bokeh = new BokehPass(scene, cam, { focus: 0.3, aperture: 0.02, maxblur: 0.009 }); composer.addPass(bokeh);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.22, 0.5, 0.95));
+composer.addPass(new OutputPass());
+const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv;
+    float r(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)))*43758.5453); }
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); float n = r(vUv*vec2(1080.0,1920.0) + time*61.0) - 0.5;
+      c.rgb += n*0.035; float d = distance(vUv, vec2(0.5)); c.rgb *= mix(1.0, smoothstep(0.95, 0.35, d), 0.45); gl_FragColor = c; }` });
+composer.addPass(grain);
+// ---------------- texturas procedurales ----------------
+function makeCanvas(n, draw) { const c = document.createElement('canvas'); c.width = c.height = n; draw(c.getContext('2d'), n); return c; }
+function normalFromHeight(hc, strength) {
+  const n = hc.width, g = hc.getContext('2d'), d = g.getImageData(0, 0, n, n).data; const out = document.createElement('canvas'); out.width = out.height = n;
+  const og = out.getContext('2d'), img = og.createImageData(n, n), o = img.data; const h = (x, y) => d[(((y + n) % n) * n + ((x + n) % n)) * 4] / 255;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = (h(x + 1, y) - h(x - 1, y)) * strength, dy = (h(x, y + 1) - h(x, y - 1)) * strength; const l = Math.hypot(dx, dy, 1), i = (y * n + x) * 4;
+    o[i] = (-dx / l * .5 + .5) * 255; o[i + 1] = (dy / l * .5 + .5) * 255; o[i + 2] = (1 / l * .5 + .5) * 255; o[i + 3] = 255; }
+  og.putImageData(img, 0, 0); return out;
+}
+function tex(canvas, color, rep) { const t = new THREE.CanvasTexture(canvas); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.repeat.set(rep, rep); return t; }
+function twill(n, pitch, base, light, dark, slub) {
+  const hc = makeCanvas(n, (g) => { g.fillStyle = '#808080'; g.fillRect(0, 0, n, n); g.lineWidth = pitch * .55;
+    for (let i = -n; i < 2 * n; i += pitch) { g.strokeStyle = '#d0d0d0'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + n * .6, n); g.stroke(); }
+    for (let i = 0; i < n * 3; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * .25})`; g.fillRect(rnd() * n, rnd() * n, 1, 2 + rnd() * 4); } });
+  const cc = makeCanvas(n, (g) => { g.fillStyle = base; g.fillRect(0, 0, n, n); g.lineWidth = pitch * .42;
+    for (let i = -n; i < 2 * n; i += pitch) { g.strokeStyle = light; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + n * .6, n); g.stroke(); }
+    for (let x = 0; x < n; x += 2) { g.fillStyle = `rgba(255,255,255,${rnd() * slub})`; g.fillRect(x, 0, 2, n); }
+    for (let i = 0; i < n * 4; i++) { g.fillStyle = rnd() > .5 ? light : dark; g.globalAlpha = rnd() * .25; g.fillRect(rnd() * n, rnd() * n, 1 + rnd() * 2, 1 + rnd() * 2); } g.globalAlpha = 1; });
+  return { color: cc, height: hc };
+}
+const den = twill(1024, 11, '#1c355c', 'rgba(118,148,190,.42)', 'rgba(8,16,34,.85)', .05);
+const denimMap = tex(den.color, true), denimNrm = tex(normalFromHeight(den.height, 2.2), false);
+const dri = twill(512, 7, '#ebe3d1', 'rgba(255,255,250,.7)', 'rgba(170,155,125,.5)', .05);
+const drillMap = tex(dri.color, true), drillNrm = tex(normalFromHeight(dri.height, 1.6), false);
+const stainedC = makeCanvas(512, (g, n) => { g.drawImage(dri.color, 0, 0); for (let i = 0; i < 14; i++) { const x = rnd() * n, y = rnd() * n, r = 25 + rnd() * 70; const gr = g.createRadialGradient(x, y, 3, x, y, r); gr.addColorStop(0, 'rgba(110,80,40,.55)'); gr.addColorStop(1, 'rgba(110,80,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, n, n); }
+  g.fillStyle = 'rgba(60,50,40,.18)'; g.fillRect(0, 0, n, n); });
+const stainedMap = tex(stainedC, true);
+const matC = makeCanvas(2048, (g, n) => { g.fillStyle = '#1d5544'; g.fillRect(0, 0, n, n); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .04})`; g.fillRect(rnd() * n, rnd() * n, 2, 2); }
+  const px = n / 140; for (let i = 0; i <= 140; i++) { const major = i % 5 === 0; g.fillStyle = major ? 'rgba(170,225,195,.55)' : 'rgba(150,210,180,.25)'; const w = major ? 2.2 : 1.1; g.fillRect(i * px, 0, w, n); g.fillRect(0, i * px, n, w); }
+  g.fillStyle = 'rgba(190,235,210,.7)'; g.font = '16px DejaVu Sans'; for (let i = 0; i <= 140; i += 10) { g.fillText(String(i), i * px + 3, 18); g.fillText(String(i), 3, i * px - 3); } });
+const matMap = tex(matC, true);
+const woodC = makeCanvas(1024, (g, n) => { g.fillStyle = '#6b4a2f'; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y++) { const v = fbm(1, y / 22) * .5 + Math.sin(y / 9 + fbm(3, y / 60) * 6) * .3; g.fillStyle = v > 0 ? `rgba(160,115,70,${v * .5})` : `rgba(40,25,12,${-v * .6})`; g.fillRect(0, y, n, 1); }
+  for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(20,10,5,${rnd() * .2})`; g.fillRect(rnd() * n, rnd() * n, 6 + rnd() * 30, 1); } });
+const woodMap = tex(woodC, true); woodMap.repeat.set(2, 2);
+// ---------------- tela con volumen (malla sobre SDF) ----------------
+function inPoly(p, x, y) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function nearest(polys, x, y) { let best = 1e9, bx = 0, by = 0; for (const p of polys) for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [ax, ay] = p[j], [cx, cy] = p[i]; const dx = cx - ax, dy = cy - ay; const L = dx * dx + dy * dy || 1e-9;
+  const s = clamp(((x - ax) * dx + (y - ay) * dy) / L); const qx = ax + dx * s, qy = ay + dy * s, d = Math.hypot(x - qx, y - qy); if (d < best) { best = d; bx = qx; by = qy; } } return [best, bx, by]; }
+function sdf(polys, x, y) { const ins = inPoly(polys[0], x, y) && !polys.slice(1).some(h => inPoly(h, x, y)); const [d, bx, by] = nearest(polys, x, y); return [ins ? d : -d, bx, by]; }
+// polys: [exterior, ...huecos] en metros (x, y2) con z = -y2. extra(x,y2,d) -> [altura extra, oscurecimiento]
+function makeCloth(polys, o) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of polys[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const st = o.step, nx = Math.ceil((x1 - x0) / st) + 3, ny = Math.ceil((y1 - y0) / st) + 3; x0 -= st; y0 -= st;
+  const pos = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), col = new Float32Array(nx * ny * 3), dd = new Float32Array(nx * ny);
+  const hf = (x, y, d) => { if (d <= 0) return [0, 1]; let h = o.thick * sm(d / o.edge); let ao = 1 - .45 * (1 - sm(d / (o.edge * 1.6)));
+    h += o.noise * fbm(x / o.nf, y / o.nf) * sm(d / o.edge); if (o.extra) { const [eh, ea] = o.extra(x, y, d); h += eh; ao *= ea; } return [Math.max(h, 0.0004), ao]; };
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const id = j * nx + i; let x = x0 + i * st, y = y0 + j * st; const [d, bx, by] = sdf(polys, x, y); dd[id] = d;
+    if (d <= 0) { x = bx; y = by; } const [h, ao] = hf(x, y, d); pos.set([x, h, -y], id * 3); uv.set([x / o.uvs, y / o.uvs], id * 2); col.set([ao, ao, ao], id * 3); }
+  const idx = []; for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
+    if (dd[a] > 0 || dd[b] > 0 || dd[c] > 0) idx.push(a, b, c); if (dd[b] > 0 || dd[c] > 0 || dd[d] > 0) idx.push(b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, o.mat); m.castShadow = true; m.receiveShadow = true;
+  m.userData.heightAt = (x, y) => { const [d] = sdf(polys, x, y); return hf(x, y, d)[0]; }; return m;
+}
+
+
+const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHK = '<svg viewBox="0 0 24 24" style="width:30px;height:30px;vertical-align:-5px;margin-right:8px"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pw(t, pts) { if (t <= pts[0][0]) return pts[0].slice(1); for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const a = pts[i - 1], b = pts[i], x = sm((t - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], x)); } return pts[pts.length - 1].slice(1); }
+const tgt = new THREE.Vector3();
+function camAt(t, apm = 0.6) { const [px, py, pz, tx, ty, tz, ap] = pw(t, KEYS.map(a => [a[0], ...a[1], ...a[2], a[3]])); cam.position.set(px + Math.sin(t * .5) * .01, py + Math.sin(t * .4) * .006, pz); tgt.set(tx, ty, tz); cam.lookAt(tgt); cam.updateMatrixWorld();
+  bokeh.uniforms.focus.value = cam.position.distanceTo(tgt); bokeh.uniforms.aperture.value = ap * apm; }
+const add = (m, cast = true, rec = true) => { m.castShadow = cast; m.receiveShadow = rec; scene.add(m); return m; };
+const bx = (w, h, d, m, x, y, z, r = 0.006) => { const b = add(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m)); b.position.set(x, y, z); return b; };
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xdedede, metalness: 1, roughness: .15 });
+function fabric(base, light, dark, pitch = 6, sheen = 0x888888) { const f = twill(512, pitch, base, light, dark, .05); return new THREE.MeshPhysicalMaterial({ map: tex(f.color, true), normalMap: tex(normalFromHeight(f.height, 1.6), false), normalScale: new THREE.Vector2(.7, .7), roughness: .88, sheen: .4, sheenColor: new THREE.Color(sheen), sheenRoughness: .6, vertexColors: true, side: THREE.DoubleSide }); }
+
+// ---------------- estudio: perchero con chaqueta y pantalón ----------------
+scene.background = new THREE.Color(0x2b2622); renderer.toneMappingExposure = 0.95;
+const floorM = new THREE.MeshPhysicalMaterial({ color: 0xbdb2a2, roughness: .75, clearcoat: .2 });
+const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(8, 8), floorM), false, true); floor.rotation.x = -Math.PI / 2;
+const cove = add(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 8, 32, 1, true, Math.PI, Math.PI / 2), Object.assign(floorM.clone(), { side: THREE.DoubleSide })), false, true); cove.rotation.z = Math.PI / 2; cove.position.set(0, 0.6, -0.9);
+const back = add(new THREE.Mesh(new THREE.PlaneGeometry(8, 6), floorM), false, true); back.position.set(0, 3.6, -1.5);
+key.position.set(-1.4, 2.6, 2.0); key.target.position.set(0, 0.6, 0); key.intensity = 2.6; Object.assign(key.shadow.camera, { left: -1.2, right: 1.2, top: 1.4, bottom: -1.0, near: 0.5, far: 6 }); key.shadow.camera.updateProjectionMatrix();
+fill.position.set(1.5, 1.2, 1.5); fill.intensity = 0.7;
+const rim = new THREE.SpotLight(0xffd2a0, 6, 5, 0.6, 0.6, 1.2); rim.position.set(0.8, 2.2, -0.8); rim.target.position.set(0, 0.7, 0); scene.add(rim, rim.target);
+// perchero cromado
+const RY = 1.12; { const bar = add(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1.1, 24), chrome)); bar.rotation.z = Math.PI / 2; bar.position.set(0, RY, 0);
+  for (const s of [-1, 1]) { const up = add(new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, RY, 20), chrome)); up.position.set(s * 0.55, RY / 2, 0); const ft = add(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.4, 16), chrome)); ft.rotation.x = Math.PI / 2; ft.position.set(s * 0.55, 0.012, 0); } }
+const JACKET = [[-0.08, 0], [-0.23, -0.05], [-0.33, -0.36], [-0.27, -0.39], [-0.2, -0.2], [-0.21, -0.7], [0.21, -0.7], [0.2, -0.2], [0.27, -0.39], [0.33, -0.36], [0.23, -0.05], [0.08, 0], [0, -0.05]];
+const PANTS = [[-0.19, 0], [0.19, 0], [0.21, -0.3], [0.2, -0.95], [0.025, -0.95], [0, -0.33], [-0.025, -0.95], [-0.2, -0.95], [-0.21, -0.3]];
+const jM = fabric('#5a7aa3', 'rgba(180,200,230,.3)', 'rgba(10,20,40,.5)', 3, 0x9ab0d0);
+const pM = new THREE.MeshPhysicalMaterial({ map: drillMap, normalMap: drillNrm, roughness: .88, sheen: .3, sheenColor: new THREE.Color(0xfff2d8), vertexColors: true, side: THREE.DoubleSide, color: 0x5a6478 });
+function garment(poly, mat, o = {}) { const G = new THREE.Group(); const cloth = makeCloth([poly], { step: 0.006, thick: o.thick || 0.018, edge: 0.03, noise: 0.006, nf: 0.06, uvs: o.uvs || 0.2, mat, extra: o.extra });
+  cloth.rotation.x = Math.PI / 2; cloth.position.y = -0.03; G.add(cloth); G.userData.cloth = cloth; const p = cloth.geometry.attributes.position; G.userData.base = p.array.slice();
+  const hm = o.clip ? chrome : new THREE.MeshPhysicalMaterial({ color: 0x8a5a34, roughness: .45, clearcoat: .6 });
+  const curve = o.clip ? new THREE.LineCurve3(new THREE.Vector3(-0.21, -0.02, 0.012), new THREE.Vector3(0.21, -0.02, 0.012)) : new THREE.CatmullRomCurve3([new THREE.Vector3(-0.21, -0.07, 0.01), new THREE.Vector3(-0.1, -0.035, 0.012), new THREE.Vector3(0, -0.012, 0.012), new THREE.Vector3(0.1, -0.035, 0.012), new THREE.Vector3(0.21, -0.07, 0.01)]);
+  const hb = new THREE.Mesh(new THREE.TubeGeometry(curve, 30, o.clip ? 0.005 : 0.009, 10), hm); hb.castShadow = true; G.add(hb);
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.0028, 8, 24, Math.PI * 1.3), chrome); hook.position.set(0, 0.022, 0.012); hook.rotation.z = -0.15 * Math.PI; G.add(hook);
+  scene.add(G); return G; }
+const jacket = garment(JACKET, jM, { thick: 0.026, extra: (x, y, d) => [(Math.abs(x) < 0.09 && y > -0.3 && Math.abs(x) > 0.03 ? 0.004 : 0), 1] });
+const pants = garment(PANTS, pM, { clip: true, uvs: 0.25, extra: (x, y, d) => [0, y > -0.05 ? 0.85 : 1] });
+jacket.position.set(-0.25, RY - 0.02, 0); pants.position.set(0.26, RY - 0.02, 0);
+// botones chaqueta
+{ const bm = new THREE.MeshPhysicalMaterial({ color: 0x1a1a1a, roughness: .3, clearcoat: 1 }); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.004, 18), bm); b.rotation.x = Math.PI / 2; b.position.set(0.03, -0.34 - i * 0.09, 0.03); jacket.add(b); } }
+// deformaciones: b=1 mal ajustado, 0 a la medida
+const sleeveDir = [0.21, -0.978];
+function deformJacket(sh, sl) { const p = jacket.userData.cloth.geometry.attributes.position, B = jacket.userData.base;
+  for (let i = 0; i < p.count; i++) { let x = B[i * 3], z = B[i * 3 + 2]; const y = -z, ax = Math.abs(x), s = Math.sign(x) || 1;
+    // hombros caídos: se ensanchan y bajan
+    const ws = sm((ax - 0.07) / 0.14) * (1 - sm((-y - 0.08) / 0.3)); let nx = x * (1 + 0.1 * sh * ws), ny = y - 0.04 * sh * ws;
+    // manga larga: se estira hacia el puño
+    const pr = ((ax - 0.23) * sleeveDir[0] + (y + 0.05) * sleeveDir[1]) / 0.333; const wl = clamp(pr) * sm((ax - 0.19) / 0.035) * (1 - sm((-y - 0.36) / 0.05));
+    nx += s * 0.075 * sl * wl * sleeveDir[0] + s * 0.03 * sh * wl; ny += 0.075 * sl * wl * sleeveDir[1] - 0.03 * sh * wl;
+    p.array[i * 3] = nx; p.array[i * 3 + 2] = -ny; }
+  p.needsUpdate = true; jacket.userData.cloth.geometry.computeVertexNormals(); }
+function deformPants(hm, wa) { const p = pants.userData.cloth.geometry.attributes.position, B = pants.userData.base;
+  for (let i = 0; i < p.count; i++) { let x = B[i * 3], z = B[i * 3 + 2], h = B[i * 3 + 1]; const y = -z;
+    const wh = sm((-y - 0.55) / 0.4); let ny = y - 0.12 * hm * wh; let nh = h;
+    const fl = (RY - 0.05) + ny; if (fl < 0.012) { nh += (0.012 - fl) * 0.8; ny = 0.012 - (RY - 0.05); } // el ruedo se arruga contra el piso
+    const ww = 1 - sm((-y) / 0.32); let nx = x * (1 + 0.16 * wa * ww); if (wa > 0 && -y < 0.06) nx += Math.sin(x * 90) * 0.004 * wa;
+    p.array[i * 3] = nx; p.array[i * 3 + 1] = nh; p.array[i * 3 + 2] = -ny; }
+  p.needsUpdate = true; pants.userData.cloth.geometry.computeVertexNormals(); }
+
+const std = (o) => new THREE.MeshPhysicalMaterial(Object.assign({ roughness: .8 }, o));
+// ---------------- parche del logo (genérico) ----------------
+const lC = document.createElement('canvas'); lC.width = 256; lC.height = 256; { const g = lC.getContext('2d'); g.fillStyle = '#f4efe4'; g.beginPath(); g.roundRect(8, 8, 240, 240, 40); g.fill();
+  g.fillStyle = '#e8692b'; g.beginPath(); g.arc(128, 104, 58, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 64px Inter Display, DejaVu Sans'; g.textAlign = 'center'; g.fillText('★', 128, 126);
+  g.fillStyle = '#15110d'; g.font = '900 40px Inter Display, DejaVu Sans'; g.fillText('TU EMPRESA', 128, 212);
+  g.strokeStyle = '#7a6e60'; g.setLineDash([10, 8]); g.lineWidth = 6; g.beginPath(); g.roundRect(20, 20, 216, 216, 32); g.stroke(); }
+const lT = new THREE.CanvasTexture(lC); lT.colorSpace = THREE.SRGBColorSpace; lT.anisotropy = 8;
+const patchP = new THREE.Group(); patchP.position.set(0.1, -0.14, 0.032); jacket.add(patchP);
+const patch = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.085), new THREE.MeshStandardMaterial({ map: lT, roughness: .8, side: THREE.DoubleSide })); patch.geometry.translate(0.0425, -0.0425, 0); patch.position.set(-0.0425, 0.0425, 0); patch.castShadow = true; patchP.add(patch);
+// ---------------- tiempos ----------------
+const KEYS = [[0, [0.1, 0.8, 3.4], [0.05, 0.8, 0], .005], [2.2, [0.06, 0.8, 3.3], [0.05, 0.8, 0], .005],
+  [2.8, [-0.06, 0.8, 3.3], [-0.06, 0.8, 0], .006], [6.4, [-0.02, 0.8, 3.2], [-0.06, 0.8, 0], .006],
+  [7.0, [0.1, 0.8, 3.3], [0.05, 0.78, 0], .005], [9.0, [0.06, 0.8, 3.2], [0.05, 0.78, 0], .005],
+  [9.6, [-0.15, 0.9, 1.9], [-0.25, 0.92, 0], .014], [11.1, [-0.18, 0.9, 1.85], [-0.25, 0.92, 0], .014],
+  [11.4, [0.36, 0.36, 1.9], [0.26, 0.3, 0], .014], [12.1, [0.34, 0.36, 1.85], [0.26, 0.3, 0], .014],
+  [12.35, [-0.1, 0.98, 1.15], [-0.15, 0.97, 0], .02], [13.3, [-0.12, 0.98, 1.1], [-0.15, 0.97, 0], .02],
+  [13.8, [0.1, 0.8, 3.3], [0.05, 0.75, 0], .005], [16.0, [0.06, 0.8, 3.2], [0.05, 0.75, 0], .005],
+  [16.4, [0.8, 0.85, 3.4], [0, 0.55, 0], .005], [24.2, [-0.7, 0.85, 3.4], [0, 0.55, 0], .005]];
+const STEPS = [[0, 2.25, 'DOTACIÓN', 'habla de tu oficio'], [9.1, 13.2, 'DON ANCÍZAR', 'la ajusta']];
+const P = (x, y) => () => pants.localToWorld(new THREE.Vector3(x, y, 0.03));
+const J = (x, y) => () => jacket.localToWorld(new THREE.Vector3(x, y, 0.03));
+const CALLS = [[3.1, 6.35, J(-0.32, -0.44), 'Manga <b>larga</b>', -40, 260, 'red'], [4.2, 6.35, P(0.1, -1.0), 'Ruedo <b>caído</b>', -380, -260, 'red'], [5.35, 6.35, J(0.13, -0.18), 'Logo <b>descosido</b>', 60, -360, 'red'],
+  [10.5, 11.2, J(0.2, -0.05), CHK + 'Talla ajustada', -40, -330, 'ok'], [11.7, 12.3, P(0.1, -0.95), CHK + 'Ruedo arriba', -420, -330, 'ok'], [12.75, 13.35, J(0.14, -0.18), CHK + 'Logo asegurado', -60, 330, 'ok']];
+
+const svg = document.getElementById('svg'), callsEl = document.getElementById('calls');
+const callEls = CALLS.map(c => { const d = document.createElement('div'); d.className = 'call ' + (c[6] || ''); callsEl.appendChild(d); const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', '#f6f1e7'); l.setAttribute('stroke-width', '3');
+  const cc = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); cc.setAttribute('r', '9'); cc.setAttribute('fill', c[6] === 'red' ? '#ff3b30' : c[6] === 'ok' ? '#1f9d55' : '#e8692b'); cc.setAttribute('stroke', '#f6f1e7'); cc.setAttribute('stroke-width', '4'); svg.append(l, cc); return { d, l, c: cc }; });
+const CHUNKS = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const end = /[.,:;?]$/.test(w.w) || cur.length >= 3; if (end || i === WORDS.length - 1) { CHUNKS.push(cur); cur = []; } }); }
+const disp = w => w.replace(/[.:;]$/, '');
+const capEl = document.getElementById('cap'), hdr = document.getElementById('hdr'), hl = document.getElementById('hl'), ht = document.getElementById('ht');
+function uiCommon(t) {
+  const st = STEPS.find(s => t >= s[0] && t < s[1] + 0.05); hdr.style.opacity = st ? 1 : 0; if (st) { hl.textContent = st[2]; ht.textContent = st[3]; }
+  let ch = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], nx = CHUNKS[i + 1]; if (t >= c[0].s - .05 && t < (nx ? Math.min(nx[0].s - .05, c[c.length - 1].e + .6) : c[c.length - 1].e + .6)) ch = c; }
+  capEl.innerHTML = ch ? ch.map(w => `<span class="${t >= w.s - .03 && t < w.e + .08 ? 'on' : ''}">${disp(w.w)}</span>`).join(' ') : '';
+  const v = new THREE.Vector3(); CALLS.forEach((c, i) => { const o = fadeIO(t, c[0], c[1], .25), e = callEls[i]; e.d.style.opacity = o; e.l.style.opacity = o; e.c.style.opacity = o; if (o <= 0) return;
+    v.copy(c[2]()).project(cam); const ax = (v.x + 1) / 2 * W, ay = (1 - v.y) / 2 * H; const bx2 = clamp(ax + c[4], 40, W - 520), by = clamp(ay + c[5], 400, H - 640);
+    e.d.innerHTML = c[3]; e.d.style.left = bx2 + 'px'; e.d.style.top = by + 'px'; e.d.style.transform = `scale(${.85 + .15 * k(t, c[0], .3)})`;
+    const lx = bx2 + e.d.offsetWidth / 2, ly = by + (by > ay ? 0 : e.d.offsetHeight); e.l.setAttribute('x1', ax); e.l.setAttribute('y1', ay); e.l.setAttribute('x2', lx); e.l.setAttribute('y2', ly); e.c.setAttribute('cx', ax); e.c.setAttribute('cy', ay); });
+}
+function brandShare(t, B0, S0) { const br = fadeIO(t, B0, S0, .35); document.getElementById('brand').style.opacity = br;
+  ['b0', 'b1', 'b2', 'b3', 'b4', 'b5'].forEach((id, i) => { const e = document.getElementById(id); const a = k(t, B0 + i * 0.12, .3); e.style.opacity = a; e.style.transform = `translateY(${18 * (1 - a)}px)`; });
+  const sh = document.getElementById('share'); sh.style.opacity = k(t, S0 + .05, .35); const s1 = document.getElementById('s1'); s1.style.transform = `scale(${1 + (t > S0 + .4 ? .04 * Math.sin((t - S0 - .4) * 8) : 0)})`; }
+
+const $ = id => document.getElementById(id);
+function ui(t) { uiCommon(t);
+  const b = $('bad'); b.style.opacity = fadeIO(t, 6.4, 9.0, .3); b.style.transform = `translateY(${30 * (1 - k(t, 6.4, .3))}px)`;
+  const g = $('good'); g.style.opacity = fadeIO(t, 13.5, 16.0, .3); g.style.transform = `scale(${.9 + .1 * k(t, 13.5, .3)})`;
+  brandShare(t, 16.1, 20.6); }
+window.render = function (t) {
+  camAt(t); grain.uniforms.time.value = t;
+  const fs = k(t, 10.0, 1.0); deformJacket(1 - fs, 1 - fs); deformPants(1 - k(t, 11.4, 0.7), 0);
+  jacket.rotation.z = Math.sin(t * 1.3) * 0.012; jacket.rotation.y = 0.1; pants.rotation.z = Math.sin(t * 1.1 + 1) * 0.008;
+  const lf = k(t, 12.35, 0.5); patchP.rotation.z = 0.42 * (1 - lf); patch.rotation.x = -0.7 * (1 - lf) + 0.05 * Math.sin(t * 3) * (1 - lf); patchP.position.z = 0.032 + 0.01 * (1 - lf);
+  ui(t); composer.render();
+};
+
+await document.fonts.ready;
+window.render(0);
+</script></body></html>

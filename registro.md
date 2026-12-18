@@ -27,6 +27,10 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 | /regla-crecimiento-3d (regla de estatura + prenda que se alarga) | 3d, producto, sastrería, temporada | probado | 1 | 2026-12-18 | salidas/uniforme-crece: regla con marcador "+12 cm", tarjeta "Comprar nuevo ✕ / Arreglarlo ✓", ruedo y manga que se alargan, tela de reserva rayada en naranja, paquete "RESERVA próximo año". |
 | /preguntas-a-tiza (preguntas glass que caen como marcas de tiza) | 3d, proceso, sastrería, confianza | probado | 1 | 2026-12-18 | salidas/escuchar-cortar: 3 preguntas en burbujas glass vuelan a la tela y se vuelven líneas de tiza; tijera recorre la línea y la tira se separa. |
 | /dialogo-pasos (burbujas SÍ/NO + checklist de pasos en maqueta) | 3d, maqueta, montesol, convivencia | probado | 1 | 2026-12-18 | salidas/decir-dificil: conserje y residente mayor (genéricos, sin datos), burbuja NO tachada, 5 pasos con check, bolsas que entran al shut. |
+| /calendario-dia-a-dia (calendario 3D que pasa días + checklist) | 3d, producto, sastrería, confianza | probado | 1 | 2026-12-18 | salidas/fecha-cumplida: "Fecha de entrega: Jueves – SE CUMPLE", lunes medimos → jueves lista, "Si decimos jueves, es jueves". |
+| /parche-logo (dotación con logo descosido que se asegura) | 3d, producto, sastrería, empresas | probado | 1 | 2026-12-18 | salidas/dotacion-oficio: callouts rojos (manga, ruedo, logo), ajuste en 3D, logo genérico "TU EMPRESA" que se cose. |
+| /checklist-maqueta-amanecer (apertura del turno sobre maqueta) | 3d, maqueta, montesol, rutina | probado | 1 | 2026-12-18 | salidas/apertura-turno: 6:00 a.m., talanquera, luces, citófono, minuta y recorrido trazado en naranja, sello 5/5. |
+| /citofono-confirmo (burbujas ESCUCHA/CONFIRMA/NO en portería) | 3d, maqueta, montesol, servicio | probado | 1 | 2026-12-18 | salidas/confirmo-cumplo: citófono que suena, confirmación, paquete guardado con anillo verde, "Ahorita miro…" tachado. |
 
 ## Pendientes (candidatos aún no presentados)
 - Kinetic typography con aura (texto que reacciona a la voz)
