@@ -32,6 +32,8 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 | /checklist-maqueta-amanecer (apertura del turno sobre maqueta) | 3d, maqueta, montesol, rutina | probado | 1 | 2026-12-18 | salidas/apertura-turno: 6:00 a.m., talanquera, luces, citófono, minuta y recorrido trazado en naranja, sello 5/5. |
 | /citofono-confirmo (burbujas ESCUCHA/CONFIRMA/NO en portería) | 3d, maqueta, montesol, servicio | probado | 1 | 2026-12-18 | salidas/confirmo-cumplo: citófono que suena, confirmación, paquete guardado con anillo verde, "Ahorita miro…" tachado. |
 | /plastilina-stopmotion (claymation 3D: personajes de plastilina, huellas, 12 fps, macro de la costura) | 3d, plastilina, sastreria, antes-despues | probado | 1 | 2026-12-19 | salidas/clay-bolsillo: bolsillo roto → don Ancízar corta y cose → cliente feliz. Hecho 100% en three.js sin créditos; reutiliza la voz de cambio-bolsillos-v3. |
+| /plastilina-padre-hijo (Génesis 2: "no es bueno estar solo", complemento) | 3d, plastilina, sastreria, familia | probado | 1 | 2026-12-20 | salidas/padre-hijo: don Ancízar mide/traza/corta y su hijo recibe, agenda y avisa; etiquetas LAS MANOS / EL TIEMPO. |
+| /maqueta-zonas-verdes (Génesis 2: cultivar y cuidar) | 3d, maqueta, montesol, rutina | probado | 1 | 2026-12-20 | salidas/cultivar-cuidar: riego 6:30 a.m., poda, hojas secas, matas fuera de caminos y luminarias. |
 
 ## Pendientes (candidatos aún no presentados)
 - Kinetic typography con aura (texto que reacciona a la voz)
