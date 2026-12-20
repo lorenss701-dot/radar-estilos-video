@@ -41,9 +41,9 @@
   #cap span.on{background:none;color:#ffd34d;transform:none;text-shadow:0 0 7px #000,0 3px 0 #000}
   #fix{top:330px;padding:30px 36px;text-align:center}
   #fix h3{margin:0;font:900 88px/1 "Inter Display","Inter",sans-serif;letter-spacing:-2px;color:#15110d}#fix b{color:#e8692b}
-  .tag{position:absolute;z-index:6;opacity:0;transform-origin:50% 100%;background:#e8692b;color:#fff;border-radius:22px;padding:14px 26px;font:900 54px/1 "Inter Display","Inter",sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+  .tag{position:absolute;z-index:6;opacity:0;transform-origin:50% 100%;background:#e8692b;color:#fff;border-radius:22px;padding:12px 22px;font:900 46px/1 "Inter Display","Inter",sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
   .tag small{display:block;font:800 26px/1.2 "Inter",sans-serif;letter-spacing:3px;opacity:.9;margin-bottom:6px}
-  #tagB{background:#2f5d8a}
+  #tagB{background:#2f5d8a}#tagM{background:#8a4b8a}
 </style></head>
 <body>
 <div id="hdr" class="ui"><div class="lab"><i></i><span id="hl"></span></div><h1 id="ht"></h1></div>
@@ -51,6 +51,7 @@
 <div id="calls"></div>
 <div id="fix" class="glass"><h3>No trabajamos <b>solos</b></h3></div>
 <div id="tagA" class="tag"><small>DON ANCÍZAR</small>LAS MANOS</div>
+<div id="tagM" class="tag"><small>MARÍA</small>LOS DETALLES</div>
 <div id="tagB" class="tag"><small>SU HIJO</small>EL TIEMPO</div>
 <div id="cap" class="ui"></div>
 <div id="brand" class="ui"><div class="m" id="b0">EL SASTRE</div><h1 id="b1">DON ANCÍZAR</h1><hr id="b2"><div class="m" id="b3">SASTRERÍA</div><h2 id="b4">MARÍA C</h2><p id="b5">Un negocio de familia</p></div>
@@ -66,8 +67,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const WORDS = [{"w": "En", "s": 0.0, "e": 0.08}, {"w": "la", "s": 0.16, "e": 0.2}, {"w": "sastrería", "s": 0.24, "e": 0.8}, {"w": "María", "s": 0.88, "e": 1.12}, {"w": "C", "s": 1.28, "e": 1.6}, {"w": "no", "s": 1.76, "e": 1.84}, {"w": "trabajamos", "s": 1.92, "e": 2.48}, {"w": "solos.", "s": 2.6, "e": 2.96}, {"w": "Don", "s": 3.36, "e": 3.44}, {"w": "Ancízar", "s": 3.52, "e": 4.0}, {"w": "mide,", "s": 4.08, "e": 4.64}, {"w": "traza", "s": 4.72, "e": 5.12}, {"w": "y", "s": 5.2, "e": 5.28}, {"w": "corta", "s": 5.44, "e": 5.76}, {"w": "con", "s": 5.84, "e": 5.92}, {"w": "la", "s": 5.96, "e": 6.0}, {"w": "experiencia", "s": 6.08, "e": 6.64}, {"w": "de", "s": 6.72, "e": 6.8}, {"w": "toda", "s": 6.96, "e": 7.2}, {"w": "una", "s": 7.28, "e": 7.44}, {"w": "vida.", "s": 7.6, "e": 7.84}, {"w": "Su", "s": 8.32, "e": 8.4}, {"w": "hijo", "s": 8.48, "e": 8.72}, {"w": "recibe", "s": 8.88, "e": 9.2}, {"w": "tu", "s": 9.28, "e": 9.36}, {"w": "prenda,", "s": 9.44, "e": 10.08}, {"w": "agenda", "s": 10.28, "e": 10.48}, {"w": "tu", "s": 10.56, "e": 10.64}, {"w": "cita", "s": 10.68, "e": 10.96}, {"w": "y", "s": 11.12, "e": 11.16}, {"w": "te", "s": 11.2, "e": 11.28}, {"w": "avisa", "s": 11.36, "e": 11.6}, {"w": "cuando", "s": 11.68, "e": 11.84}, {"w": "está", "s": 11.92, "e": 12.08}, {"w": "lista.", "s": 12.16, "e": 12.56}, {"w": "Uno", "s": 13.04, "e": 13.2}, {"w": "pone", "s": 13.32, "e": 13.44}, {"w": "las", "s": 13.52, "e": 13.6}, {"w": "manos,", "s": 13.68, "e": 14.32}, {"w": "el", "s": 14.4, "e": 14.48}, {"w": "otro", "s": 14.56, "e": 14.8}, {"w": "pone", "s": 14.96, "e": 15.12}, {"w": "el", "s": 15.16, "e": 15.2}, {"w": "tiempo.", "s": 15.28, "e": 15.68}, {"w": "Así", "s": 16.08, "e": 16.24}, {"w": "tu", "s": 16.32, "e": 16.4}, {"w": "arreglo", "s": 16.44, "e": 16.72}, {"w": "sale", "s": 16.8, "e": 17.04}, {"w": "bien", "s": 17.12, "e": 17.36}, {"w": "y", "s": 17.52, "e": 17.6}, {"w": "a", "s": 17.64, "e": 17.68}, {"w": "tiempo.", "s": 17.76, "e": 18.24}, {"w": "Somos", "s": 18.64, "e": 18.88}, {"w": "un", "s": 18.96, "e": 19.0}, {"w": "negocio", "s": 19.04, "e": 19.44}, {"w": "de", "s": 19.48, "e": 19.52}, {"w": "familia.", "s": 19.6, "e": 20.08}, {"w": "Comparte", "s": 20.48, "e": 20.88}, {"w": "este", "s": 20.96, "e": 21.04}, {"w": "video", "s": 21.2, "e": 21.36}, {"w": "con", "s": 21.44, "e": 21.52}, {"w": "alguien", "s": 21.6, "e": 21.84}, {"w": "que", "s": 21.88, "e": 21.92}, {"w": "necesite", "s": 22.0, "e": 22.48}, {"w": "un", "s": 22.56, "e": 22.64}, {"w": "sastre", "s": 22.68, "e": 23.04}, {"w": "de", "s": 23.08, "e": 23.12}, {"w": "confianza.", "s": 23.2, "e": 24.0}];
-window.DURATION = 24.2;
+const WORDS = [{"w": "En", "s": 0.0, "e": 0.08}, {"w": "la", "s": 0.12, "e": 0.16}, {"w": "sastrería", "s": 0.24, "e": 0.8}, {"w": "María", "s": 0.88, "e": 1.12}, {"w": "C", "s": 1.2, "e": 1.44}, {"w": "no", "s": 1.68, "e": 1.76}, {"w": "trabajamos", "s": 1.84, "e": 2.4}, {"w": "solos.", "s": 2.52, "e": 2.88}, {"w": "Don", "s": 3.28, "e": 3.36}, {"w": "Ancízar", "s": 3.44, "e": 3.92}, {"w": "mide,", "s": 4.0, "e": 4.56}, {"w": "traza", "s": 4.64, "e": 5.04}, {"w": "y", "s": 5.2, "e": 5.28}, {"w": "corta", "s": 5.44, "e": 5.76}, {"w": "con", "s": 5.84, "e": 5.92}, {"w": "la", "s": 5.96, "e": 6.0}, {"w": "experiencia", "s": 6.08, "e": 6.64}, {"w": "de", "s": 6.72, "e": 6.8}, {"w": "toda", "s": 6.96, "e": 7.2}, {"w": "una", "s": 7.28, "e": 7.44}, {"w": "vida.", "s": 7.52, "e": 7.84}, {"w": "María", "s": 8.32, "e": 8.56}, {"w": "te", "s": 8.64, "e": 8.72}, {"w": "atiende,", "s": 8.84, "e": 9.52}, {"w": "cose", "s": 9.56, "e": 9.76}, {"w": "botones", "s": 9.84, "e": 10.32}, {"w": "y", "s": 10.36, "e": 10.4}, {"w": "ruedos,", "s": 10.48, "e": 11.2}, {"w": "plancha", "s": 11.24, "e": 11.52}, {"w": "tu", "s": 11.6, "e": 11.68}, {"w": "prenda", "s": 11.76, "e": 12.08}, {"w": "y", "s": 12.12, "e": 12.16}, {"w": "te", "s": 12.2, "e": 12.24}, {"w": "la", "s": 12.32, "e": 12.4}, {"w": "entrega", "s": 12.48, "e": 12.8}, {"w": "lista.", "s": 12.96, "e": 13.44}, {"w": "Su", "s": 13.92, "e": 14.0}, {"w": "hijo", "s": 14.08, "e": 14.32}, {"w": "agenda", "s": 14.48, "e": 14.8}, {"w": "tu", "s": 14.88, "e": 14.96}, {"w": "cita", "s": 15.04, "e": 15.36}, {"w": "y", "s": 15.44, "e": 15.52}, {"w": "te", "s": 15.56, "e": 15.6}, {"w": "avisa", "s": 15.68, "e": 15.92}, {"w": "cuando", "s": 16.0, "e": 16.16}, {"w": "está", "s": 16.24, "e": 16.4}, {"w": "lista.", "s": 16.6, "e": 16.88}, {"w": "Cada", "s": 17.36, "e": 17.6}, {"w": "uno", "s": 17.68, "e": 17.84}, {"w": "pone", "s": 17.92, "e": 18.08}, {"w": "lo", "s": 18.16, "e": 18.24}, {"w": "suyo:", "s": 18.28, "e": 18.96}, {"w": "las", "s": 19.04, "e": 19.12}, {"w": "manos,", "s": 19.2, "e": 19.84}, {"w": "los", "s": 19.88, "e": 19.92}, {"w": "detalles", "s": 20.0, "e": 20.56}, {"w": "y", "s": 20.72, "e": 20.76}, {"w": "el", "s": 20.8, "e": 20.88}, {"w": "tiempo.", "s": 20.96, "e": 21.84}, {"w": "Así", "s": 21.92, "e": 22.08}, {"w": "tu", "s": 22.12, "e": 22.16}, {"w": "arreglo", "s": 22.24, "e": 22.56}, {"w": "sale", "s": 22.68, "e": 22.8}, {"w": "bien", "s": 22.88, "e": 23.12}, {"w": "y", "s": 23.36, "e": 23.44}, {"w": "a", "s": 23.48, "e": 23.52}, {"w": "tiempo.", "s": 23.6, "e": 24.56}, {"w": "Somos", "s": 24.64, "e": 24.8}, {"w": "un", "s": 24.88, "e": 24.96}, {"w": "negocio", "s": 25.04, "e": 25.36}, {"w": "de", "s": 25.4, "e": 25.44}, {"w": "familia.", "s": 25.52, "e": 26.32}, {"w": "Comparte", "s": 26.44, "e": 26.8}, {"w": "este", "s": 26.88, "e": 26.96}, {"w": "video", "s": 27.12, "e": 27.28}, {"w": "con", "s": 27.36, "e": 27.52}, {"w": "alguien", "s": 27.6, "e": 27.8}, {"w": "que", "s": 27.84, "e": 27.92}, {"w": "necesite", "s": 27.96, "e": 28.48}, {"w": "un", "s": 28.56, "e": 28.64}, {"w": "sastre", "s": 28.72, "e": 28.96}, {"w": "de", "s": 29.04, "e": 29.12}, {"w": "confianza.", "s": 29.24, "e": 29.92}];
+window.DURATION = 30.1;
 const W = 1080, H = 1920;
 // ---------------- utilidades ----------------
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -255,7 +256,7 @@ function sparkle(t, t0, cx, cy, cz, rad, sz) { sparks.forEach((s, i) => { const 
 
 // ---------------- hijo, mostrador, calendario, celular ----------------
 const son = person({ skin: 0xd9a27e, shirt: 0xe8692b, pants: 0x3e6aa3, shoe: 0xf4f2ee, hair: 0x2e2018, seed: 31 });
-const SX = BX + 1.0;
+const SX = BX + 0.95;
 rbox(0.62, 0.9, 0.5, clay(0x8a5a3a), SX, 0.45, 0.25, scene, 0.04); rbox(0.7, 0.05, 0.56, clay(0xc79a6a), SX, 0.92, 0.25, scene, 0.02);
 const calT = canvasTex(512, 560, (g, w, h) => { g.fillStyle = '#fbf6ec'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8692b'; g.fillRect(0, 0, w, 110); g.fillStyle = '#fff'; g.font = '900 60px Inter Display, DejaVu Sans'; g.textAlign = 'center'; g.fillText('AGENDA', w / 2, 78);
   g.fillStyle = '#2b2017'; g.font = '700 40px Inter, DejaVu Sans'; for (let i = 0; i < 28; i++) { const c = i % 7, r = Math.floor(i / 7); g.fillText(String(i + 1), 40 + c * 72, 190 + r * 100); } });
@@ -269,19 +270,32 @@ const scrT = canvasTex(300, 560, (g, w, h) => { g.fillStyle = '#efe7da'; g.fillR
 mesh(new THREE.PlaneGeometry(0.088, 0.172), new THREE.MeshBasicMaterial({ map: scrT, toneMapped: false }), 0, 0, 0.0075, phone);
 const bubT = canvasTex(300, 150, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(4, 4, w - 8, h - 8, 26); g.fill(); g.fillStyle = '#1f9d55'; g.font = '900 34px Inter, DejaVu Sans'; g.fillText('¡Tu prenda', 22, 58); g.fillText('está lista! ✓', 22, 104); });
 const bub = mesh(new THREE.PlaneGeometry(0.076, 0.038), new THREE.MeshBasicMaterial({ map: bubT, toneMapped: false, transparent: true }), 0, 0.01, 0.0085, phone);
+{ const f = mesh(new THREE.PlaneGeometry(30, 30), clay(0xa77a52, { normalMap: clayN4 }), BX, -0.003, 0); f.rotation.x = -Math.PI / 2; mesh(new THREE.PlaneGeometry(30, 12), clay(0xd9916a, { normalMap: clayN4 }), BX, 5, -1.21); }
+const maria = person({ skin: 0xd29a74, shirt: 0x8a5a9a, pants: 0x2c2c3a, shoe: 0x3a2a20, hair: 0x3a2418, seed: 47, longSleeve: true });
+{ const hm = clay(0x3a2418); const back = cap(0.15, 0.22, hm, 0, -0.12, -0.08, maria.head); back.scale.set(1.12, 1, 0.75);
+  for (const s of [-1, 1]) { const lock = cap(0.05, 0.2, hm, s * 0.15, -0.1, 0.03, maria.head); lock.rotation.z = s * 0.12; const er = sph(0.016, clay(0xe0b24a, { metalness: .5, roughness: .3, clearcoat: 1 }), s * 0.165, -0.07, 0.04, maria.head); }
+  const fr = cap(0.05, 0.16, hm, 0.02, 0.135, 0.1, maria.head); fr.rotation.z = Math.PI / 2 + 0.25; fr.scale.set(1, 1, .7);
+  maria.mouth.material = clay(0xb8434f); }
+const MX = BX - 0.88;
+rbox(0.62, 0.035, 0.3, clay(0xd8d6cf), MX, 0.86, 0.3, scene, 0.015); for (const s of [-1, 1]) { const l = rbox(0.03, 0.9, 0.03, clay(0x6d7278), MX, 0.43, 0.3, scene, 0.01); l.rotation.x = s * 0.35; }
+const shirtP = new THREE.Group(); scene.add(shirtP); rbox(0.3, 0.014, 0.24, clay(0xdfe8f2), 0, 0, 0, shirtP, 0.006); rbox(0.012, 0.004, 0.24, clay(0xc9d4e2), 0.02, 0.009, 0, shirtP, 0.002);
+const btns = [0, 1, 2].map(i => { const b = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.006, 16), clay(0x5a3a26, { roughness: .3, clearcoat: .8 }), 0.05, 0.01, -0.07 + i * 0.07, shirtP); b.visible = false; return b; });
+const iron = new THREE.Group(); scene.add(iron); { const b = rbox(0.14, 0.05, 0.08, clay(0xe8692b, { roughness: .35, clearcoat: .6 }), 0, 0.025, 0, iron, 0.02); rbox(0.15, 0.012, 0.085, clay(0xcfd3d6, { metalness: .8, roughness: .25 }), 0, 0.006, 0, iron, 0.005); const h = cap(0.012, 0.07, clay(0x2c2c3a), 0, 0.075, 0, iron); h.rotation.z = Math.PI / 2; }
+const needle2 = new THREE.Group(); scene.add(needle2); mesh(new THREE.ConeGeometry(0.006, 0.13, 10), clay(0xd6dadd, { metalness: .8, roughness: .2 }), 0, 0.065, 0, needle2); needle2.rotation.z = 0.35;
+const custL = new THREE.Group(); scene.add(custL); { const a = cap(0.055, 0.5, clay(0x6a8f5a), -0.3, 0, 0, custL); a.rotation.z = Math.PI / 2; const h = sph(0.058, clay(0xb67a56), -0.02, 0, 0, custL); h.scale.set(1.1, .8, 1); }
 const tapeS = rbox(0.5, 0.004, 0.03, clay(0xf2c230), BX + 0.12, 0.856, 0.2, scene, 0.002);
 chalkB.material.color.set(0x2f5d8a); chalkB.geometry.dispose(); chalkB.geometry = new THREE.TubeGeometry(chalkCurve, 120, 0.006, 6, true);
 // ---------------- planos ----------------
 const SHOTS = [
-  [0, 3.2, [BX + 0.5, 1.55, 4.9], [BX + 0.5, 1.2, 0], [BX + 0.5, 1.5, 4.4], [BX + 0.5, 1.2, 0], .003],
-  [3.2, 8.1, [BX + 0.55, 2.05, 3.0], [BX + 0.02, 1.18, 0.15], [BX + 0.4, 1.95, 2.7], [BX + 0.02, 1.15, 0.15], .004],
-  [8.1, 10.2, [SX + 0.5, 1.75, 2.9], [SX + 0.08, 1.25, 0.05], [SX + 0.35, 1.7, 2.6], [SX + 0.08, 1.25, 0.05], .004],
-  [10.2, 11.3, [BX + 1.75, 1.47, -0.15], [BX + 1.75, 1.45, -1.17], [BX + 1.75, 1.46, -0.3], [BX + 1.75, 1.45, -1.17], .01],
-  [11.3, 12.9, [SX + 0.05, 1.42, 0.75], [SX, 1.34, -0.05], [SX + 0.02, 1.4, 0.6], [SX, 1.34, -0.05], .012],
-  [12.9, 16.0, [BX + 0.48, 1.5, 4.8], [BX + 0.48, 1.18, 0], [BX + 0.48, 1.45, 4.3], [BX + 0.48, 1.18, 0], .003],
-  [16.0, 18.4, [BX + 0.75, 1.45, 3.4], [BX + 0.6, 1.15, 0], [BX + 0.6, 1.4, 3.1], [BX + 0.6, 1.15, 0], .004],
-  [18.4, 24.2, [BX + 1.5, 1.5, 5.7], [BX + 0.42, 1.45, 0.95], [BX - 0.6, 1.5, 5.7], [BX + 0.42, 1.45, 0.95], .003]];
-const STEPS = [[3.3, 8.0, 'EL SASTRE', 'Don Ancízar'], [8.25, 12.85, 'SU HIJO', 'Atención y agenda']], CALLS = [];
+  [0, 3.1, [BX + 0.04, 1.9, 8.8], [BX + 0.04, 1.08, 0], [BX + 0.04, 1.85, 8.1], [BX + 0.04, 1.08, 0], .003],
+  [3.1, 8.1, [BX + 0.55, 2.05, 3.0], [BX + 0.02, 1.18, 0.15], [BX + 0.4, 1.95, 2.7], [BX + 0.02, 1.15, 0.15], .004],
+  [8.1, 13.6, [MX + 0.55, 2.05, 3.2], [MX + 0.0, 1.28, 0.1], [MX + 0.38, 2.0, 2.9], [MX + 0.0, 1.26, 0.1], .004],
+  [13.6, 15.5, [BX + 1.75, 1.47, -0.15], [BX + 1.75, 1.45, -1.17], [BX + 1.75, 1.46, -0.3], [BX + 1.75, 1.45, -1.17], .01],
+  [15.5, 17.2, [SX + 0.05, 1.42, 0.75], [SX, 1.34, -0.05], [SX + 0.02, 1.4, 0.6], [SX, 1.34, -0.05], .012],
+  [17.2, 22.0, [BX + 0.04, 1.85, 8.6], [BX + 0.04, 1.12, 0], [BX + 0.04, 1.8, 7.9], [BX + 0.04, 1.12, 0], .003],
+  [22.0, 24.6, [MX + 0.6, 1.75, 3.4], [MX + 0.2, 1.3, 0], [MX + 0.45, 1.7, 3.1], [MX + 0.2, 1.3, 0], .004],
+  [24.6, 30.2, [BX + 1.4, 1.55, 6.2], [BX + 0.2, 1.45, 0.95], [BX - 1.0, 1.55, 6.2], [BX + 0.2, 1.45, 0.95], .003]];
+const STEPS = [[3.2, 8.0, 'EL SASTRE', 'Don Ancízar'], [8.2, 13.5, 'MARÍA', 'Atención y acabados'], [13.7, 17.1, 'SU HIJO', 'Agenda y avisos']], CALLS = [];
 
 const svg = document.getElementById('svg'), callsEl = document.getElementById('calls');
 const callEls = CALLS.map(c => { const d = document.createElement('div'); d.className = 'call ' + (c[6] || ''); callsEl.appendChild(d); const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke', '#f6f1e7'); l.setAttribute('stroke-width', '3');
@@ -310,44 +324,52 @@ function shotCam(t) { const s = SHOTS.find(x => t >= x[0] && t < x[1]) || SHOTS[
   key.position.set(BX - 1.4, 2.8, 2.0); key.target.position.set(BX + 0.5, 0.6, 0); key.target.updateMatrixWorld(); fill.position.set(BX + 2.0, 1.2, 1.5);
   key.intensity = 2.3 * (1 + (hash(Math.floor(t * 12), 9) - 0.5) * 0.03); }
 const hv = new THREE.Vector3();
-function tag(el, P, t0, t1, t) { const o = fadeIO(t, t0, t1, .25); el.style.opacity = o; if (o <= 0) return; hv.set(0, 0.42, 0); P.head.localToWorld(hv); hv.project(cam);
+function tag(el, P, t0, t1, t, up = 0.42) { const o = fadeIO(t, t0, t1, .25); el.style.opacity = o; if (o <= 0) return; hv.set(0, up, 0); P.head.localToWorld(hv); hv.project(cam);
   el.style.left = ((hv.x + 1) / 2 * W - el.offsetWidth / 2) + 'px'; el.style.top = ((1 - hv.y) / 2 * H - el.offsetHeight) + 'px'; el.style.transform = `scale(${.7 + .3 * k(t, t0, .3)})`; }
-function ui(t) { uiCommon(t); const f = $('fix'); f.style.opacity = fadeIO(t, 0.5, 3.1, .25); f.style.transform = `scale(${.85 + .15 * k(t, 0.5, .25)}) rotate(${-2 + 2 * k(t, 0.5, .3)}deg)`;
-  tag($('tagA'), tailor, 13.3, 15.95, t); tag($('tagB'), son, 14.5, 15.95, t); brandShare(t, 18.6, 20.4); }
+function ui(t) { uiCommon(t); const f = $('fix'); f.style.opacity = fadeIO(t, 0.5, 3.0, .25); f.style.transform = `scale(${.85 + .15 * k(t, 0.5, .25)}) rotate(${-2 + 2 * k(t, 0.5, .3)}deg)`;
+  tag($('tagA'), tailor, 19.15, 21.95, t, 0.95); tag($('tagM'), maria, 19.95, 21.95, t); tag($('tagB'), son, 20.9, 21.95, t); brandShare(t, 24.7, 26.4); }
 const armPose = (P, i, x, z, e) => { const a = P.arms[i]; a.sh.rotation.x = x; a.sh.rotation.z = a.s * z; a.el.rotation.x = e; a.el.rotation.z = 0; };
 window.render = function (t) {
   const tq = Math.floor(t * 12 + 1e-6) / 12; const jit = (n) => (hash(Math.floor(t * 12), n) - 0.5) * 0.004;
   shotCam(t); grain.uniforms.time.value = Math.floor(t * 12);
   sparks.forEach(s => s.material.opacity = 0);
-  const fin = t >= 18.4;
+  const fin = t >= 24.6;
   // ---- padre ----
-  tailor.G.position.set(fin ? BX + 0.2 : BX - 0.05 + jit(4), 0, fin ? 0.95 : -0.3); tailor.G.rotation.y = fin ? 0.12 : jit(5) * 3; tailor.head.rotation.set(0, 0, 0);
-  if (fin) { tailor.setMood(1); armPose(tailor, 0, 0, 0.12, 0); armPose(tailor, 1, 0.25, 1.4 * k(tq, 18.6, .4) + 0.12, 0); tailor.arms[1].el.rotation.z = 0.35 * k(tq, 18.6, .4); tailor.head.rotation.set(0.05, 0.25, 0); }
-  else if (t < 3.2 || (t >= 12.9 && t < 16.0)) { tailor.setMood(0.7); const sew = t >= 12.9; armPose(tailor, 0, -0.9, 0.1, -0.6 + (sew ? 0.08 * Math.sin(tq * 9) : 0)); armPose(tailor, 1, -1.0, 0.15, -0.55); tailor.head.rotation.x = sew ? 0.4 : 0.1; tailor.head.rotation.y = sew ? -0.2 : 0.3; }
-  else { tailor.setMood(t < 16 ? 0.45 : 1); armPose(tailor, 1, -1.05 + 0.1 * Math.sin(tq * 6), 0.15, -0.55); armPose(tailor, 0, -0.9, 0.1, -0.6); tailor.head.rotation.x = 0.45; tailor.head.rotation.y = 0.15; }
-  // cinta métrica, tiza y tijeras
-  tapeS.scale.x = Math.max(0.001, k(tq, 4.0, 0.5)) ; tapeS.visible = t > 4.0 && t < 4.75;
-  chalkB.geometry.setDrawRange(0, Math.floor(chalkB.geometry.index.count * k(tq, 4.7, 0.7) / 6) * 6);
+  tailor.G.position.set(fin ? BX + 0.2 : BX - 0.05 + jit(4), 0, fin ? 0.95 : -0.3); tailor.G.rotation.y = fin ? 0 : jit(5) * 3; tailor.head.rotation.set(0, 0, 0);
+  if (fin) { tailor.setMood(1); const g = k(tq, 24.8, .4); armPose(tailor, 0, 0.25, 1.4 * g + 0.12, 0); tailor.arms[0].el.rotation.z = -0.35 * g; armPose(tailor, 1, 0.25, 1.4 * g + 0.12, 0); tailor.arms[1].el.rotation.z = 0.35 * g; tailor.head.rotation.set(0.05, 0, 0); }
+  else if (t < 3.1 || (t >= 17.2 && t < 22.0)) { tailor.setMood(0.7); const sew = t >= 17.2; armPose(tailor, 0, -0.9, 0.1, -0.6 + (sew ? 0.08 * Math.sin(tq * 9) : 0)); armPose(tailor, 1, -1.0, 0.15, -0.55); tailor.head.rotation.x = sew ? 0.4 : 0.1; tailor.head.rotation.y = sew ? -0.2 : 0.3; }
+  else { tailor.setMood(0.6); armPose(tailor, 1, -1.05 + 0.1 * Math.sin(tq * 6), 0.15, -0.55); armPose(tailor, 0, -0.9, 0.1, -0.6); tailor.head.rotation.x = 0.45; tailor.head.rotation.y = 0.15; }
+  tapeS.scale.x = Math.max(0.001, k(tq, 4.0, 0.5)); tapeS.visible = t > 4.0 && t < 4.75;
+  chalkB.geometry.setDrawRange(0, Math.floor(chalkB.geometry.index.count * k(tq, 4.65, 0.7) / 6) * 6);
   const cp = clamp((tq - 5.45) / 1.5); const sp = chalkCurve.getPointAt(cp), st = chalkCurve.getTangentAt(cp); sciss.position.set(sp.x, 0.875 + 0.03 * (1 - k(tq, 5.3, .2)), sp.z); sciss.rotation.y = -Math.atan2(st.z, st.x);
-  const op = cp > 0 && cp < 1 ? 0.3 * Math.abs(Math.sin(tq * 9)) : 0.12; blades.forEach(([a, s]) => a.rotation.y = s * op); sciss.visible = t > 5.2 && t < 18.4;
-  if (cp >= 1) { sciss.position.set(BX + 0.45, 0.86, 0.6); sciss.rotation.y = 0.4; }
+  const op = cp > 0 && cp < 1 ? 0.3 * Math.abs(Math.sin(tq * 9)) : 0.12; blades.forEach(([a, s]) => a.rotation.y = s * op); sciss.visible = t > 5.2 && t < 24.6;
+  if (cp >= 1) { sciss.position.set(BX + 0.42, 0.86, 0.6); sciss.rotation.y = 0.4; }
   const lift = k(tq, 7.05, 0.5); cutPiece.position.set(BX + 0.12, 0.862 + 0.16 * lift * (1 - k(tq, 8.1, .1)), 0.42 - 0.05 * lift); cutPiece.rotation.x = -0.5 * lift * (1 - k(tq, 8.1, .1)); cutPiece.visible = t > 6.95; chalkB.visible = t < 7.3 && t > 4.6;
   if (t > 7.2 && t < 8.1) sparkle(tq, 7.2, BX + 0.12, 1.05, 0.38, 0.12, 0.05);
+  // ---- María ----
+  maria.G.position.set(fin ? BX - 0.25 : MX + jit(8), 0, fin ? 0.95 : -0.22); maria.G.rotation.y = fin ? 0.15 : jit(9) * 3; maria.head.rotation.set(0, 0, 0); maria.setMood(0.85);
+  const recv = k(tq, 8.4, 0.6), give = k(tq, 12.5, 0.6);
+  if (t < 12.4) shirtP.position.set(lerp(MX - 0.6, MX, recv), 0.895, 0.33); else shirtP.position.set(lerp(MX, MX - 0.6, give), 0.895, 0.33);
+  shirtP.scale.set(t > 12.3 ? lerp(1, 0.55, k(tq, 12.3, .2)) : 1, t > 12.3 ? lerp(1, 3, k(tq, 12.3, .2)) : 1, 1);
+  shirtP.visible = t >= 8.1 && t < 13.6 || (t >= 22.0 && t < 24.6);
+  custL.visible = t >= 8.1 && t < 13.6 && (t < 9.4 || t > 12.3); custL.position.set(shirtP.position.x - 0.17 - (t < 9.4 ? 0.5 * k(tq, 9.0, .35) : 0.5 * (1 - k(tq, 12.35, .2))), 0.93, 0.34);
+  btns.forEach((b, i) => { b.visible = tq > 9.9 + i * 0.4; });
+  needle2.visible = t > 9.6 && t < 11.25; needle2.position.set(MX + 0.05, 0.91 + 0.04 * Math.abs(Math.sin(tq * 10)), 0.26 + 0.07 * Math.min(2, Math.floor((tq - 9.6) / 0.4)));
+  const ir = clamp((tq - 11.25) / 1.1); iron.visible = t > 11.0 && t < 13.6; iron.position.set(MX + 0.2 - 0.12 * Math.sin(ir * Math.PI * 3), 0.905 + (ir > 0 && ir < 1 ? 0 : 0.0), 0.2); if (t < 11.25 || ir >= 1) iron.position.set(MX + 0.23, 0.88, 0.2);
+  if (fin) { armPose(maria, 0, 0, 0.12, 0); armPose(maria, 1, 0, 0.12, 0); maria.setMood(1); maria.head.rotation.set(0.05, 0.25, 0); }
+  else if (t >= 8.1 && t < 13.6) { const sew = t > 9.6 && t < 11.25, irn = t >= 11.25 && t < 12.4; armPose(maria, 0, -0.95, 0.15, -0.55 + (sew ? 0.1 * Math.sin(tq * 9) : 0)); armPose(maria, 1, irn ? -1.0 + 0.1 * Math.sin(tq * 9) : -0.9, 0.2, -0.5); maria.head.rotation.x = t < 9.4 || t > 12.5 ? 0.1 : 0.4; maria.head.rotation.y = t < 9.4 || t > 12.5 ? -0.35 : 0; maria.setMood(t < 9.4 || t > 12.5 ? 1 : 0.6); }
+  else if (t >= 22.0 && t < 24.6) { const up = k(tq, 22.2, .4); armPose(maria, 0, -1.4 * up, 0.25, -0.7 * up); armPose(maria, 1, -1.4 * up, 0.25, -0.7 * up); maria.setMood(1); shirtP.position.set(MX, lerp(0.895, 1.3, up), lerp(0.33, 0.12, up)); shirtP.rotation.set(1.3 * up, 0, 0); shirtP.scale.set(1, 1, 1); btns.forEach(b => b.visible = true); if (t > 22.7) sparkle(tq, 22.7, MX, 1.35, 0.15, 0.2, 0.08); }
+  else { armPose(maria, 0, -0.6, 0.12, -0.6); armPose(maria, 1, -0.6, 0.12, -0.6); maria.head.rotation.y = 0.3; }
+  if (!(t >= 22.0 && t < 24.6)) shirtP.rotation.set(0, 0, 0);
   // ---- hijo ----
   son.G.position.set(fin ? BX + 0.66 : SX + jit(6), 0, fin ? 0.95 : -0.28); son.G.rotation.y = fin ? -0.15 : jit(7) * 3; son.head.rotation.set(0, 0, 0); son.setMood(0.8);
-  phone.visible = t >= 11.3 && t < 16.0; bub.scale.setScalar(Math.max(0.001, k(tq, 11.55, 0.3))); bub.visible = t > 11.5;
+  phone.visible = t >= 15.4 && t < 22.0; bub.scale.setScalar(Math.max(0.001, k(tq, 15.7, 0.3))); bub.visible = t > 15.65;
   if (fin) { armPose(son, 0, 0, 0.12, 0); armPose(son, 1, 0, 0.12, 0); son.setMood(1); son.head.rotation.set(0.05, -0.25, 0); }
-  else if (t >= 11.3 && t < 16.0) { armPose(son, 0, -0.9, 0.35, -1.25); armPose(son, 1, -0.9, 0.35, -1.25); phone.position.set(SX, 1.3, -0.02); phone.rotation.set(-0.35, 0, 0); son.head.rotation.x = 0.35; }
-  else if (t >= 8.1 && t < 10.2) { const r = k(tq, 9.2, .35); armPose(son, 0, -0.95 * r, 0.12, -0.4 * r); armPose(son, 1, -0.95 * r, 0.12, -0.4 * r); son.head.rotation.x = 0.35; son.setMood(0.4 + 0.6 * k(tq, 9.4, .3)); }
-  else if (t >= 10.2 && t < 11.3) { armPose(son, 0, -2.4, 0.2, -0.3); armPose(son, 1, 0, 0.12, 0); }
-  else if (t >= 16.0 && t < 18.4) { const up = k(tq, 16.2, .4); armPose(son, 0, -1.4 * up, 0.25, -0.7 * up); armPose(son, 1, -1.4 * up, 0.25, -0.7 * up); son.setMood(1); }
+  else if (t >= 15.4 && t < 22.0) { armPose(son, 0, -0.9, 0.35, -1.25); armPose(son, 1, -0.9, 0.35, -1.25); phone.position.set(SX, 1.3, -0.02); phone.rotation.set(-0.35, 0, 0); son.head.rotation.x = 0.35; }
+  else if (t >= 13.6 && t < 15.4) { armPose(son, 0, -2.4, 0.2, -0.3); armPose(son, 1, 0, 0.12, 0); }
   else { armPose(son, 0, -0.5, 0.12, -0.6); armPose(son, 1, -0.5, 0.12, -0.6); son.head.rotation.y = -0.3; }
-  // prenda que entrega el cliente
-  const slide = k(tq, 8.7, 0.7); pantsF.visible = t >= 8.1 && t < 18.4;
-  if (t < 16.0) { pantsF.position.set(lerp(SX + 0.65, SX + 0.02, slide), 0.975, 0.3); pantsF.rotation.set(0, 0, 0); }
-  else { const up = k(tq, 16.2, .4); pantsF.position.set(SX, lerp(0.975, 1.3, up), lerp(0.3, 0.12, up)); pantsF.rotation.set(1.3 * up, 0, 0); if (t > 16.7) sparkle(tq, 16.7, SX, 1.35, 0.15, 0.2, 0.08); }
-  custArm.visible = t >= 8.1 && t < 10.2; custArm.position.set(pantsF.position.x + 0.17 + 0.5 * k(tq, 9.55, .4), 1.03, 0.32);
-  calRing.scale.set(1.3 * Math.max(0.001, k(tq, 10.5, .3)), Math.max(0.001, k(tq, 10.5, .3)), 1);
+  pantsF.visible = !fin; pantsF.position.set(SX + 0.05, 0.975, 0.3); pantsF.rotation.set(0, 0, 0); custArm.visible = false;
+  calRing.scale.set(1.3 * Math.max(0.001, k(tq, 14.5, .3)), Math.max(0.001, k(tq, 14.5, .3)), 1);
   ui(t); composer.render();
 };
 
