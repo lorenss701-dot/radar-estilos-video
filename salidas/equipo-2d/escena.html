@@ -1,0 +1,192 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f6efe3;font-family:"Inter",sans-serif}
+.sc{position:absolute;inset:0;overflow:hidden}
+.sc svg{position:absolute;inset:0}
+.chip{position:absolute;left:70px;top:150px;background:#fff;border-radius:26px;padding:20px 30px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.chip small{display:block;font:800 26px "Inter";letter-spacing:4px;color:#e8692b}
+.chip b{display:block;font:900 64px/1.05 "Inter Display","Inter";color:#15110d;letter-spacing:-1.5px}
+#cap{position:absolute;left:60px;right:60px;top:1100px;text-align:center;z-index:50;font:900 66px/1.25 "Inter Display","Inter";letter-spacing:-1px}
+#cap span{display:inline-block;background:#fffaf2;color:#15110d;padding:4px 16px;margin:6px 4px;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+#cap span.on{background:#15110d;color:#ffd34d}
+.big{position:absolute;left:0;right:0;text-align:center;font:900 120px/1 "Inter Display","Inter";letter-spacing:-4px;color:#fff}
+.tagx{position:absolute;padding:14px 24px;border-radius:22px;font:900 50px/1 "Inter Display","Inter";color:#fff;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);white-space:nowrap}
+.tagx small{display:block;font:800 22px "Inter";letter-spacing:3px;margin-bottom:6px;opacity:.9}
+.card{position:absolute;left:90px;right:90px;background:#fffaf2;border-radius:44px;text-align:center;padding:46px 30px;box-shadow:0 14px 0 rgba(0,0,0,.15)}
+</style></head><body>
+<div id="root"></div><div id="cap"></div>
+<script>
+window.DURATION = 30.1;
+const WORDS = [{"w": "En", "s": 0.0, "e": 0.08}, {"w": "la", "s": 0.12, "e": 0.16}, {"w": "sastrería", "s": 0.24, "e": 0.8}, {"w": "María", "s": 0.88, "e": 1.12}, {"w": "C", "s": 1.2, "e": 1.44}, {"w": "no", "s": 1.68, "e": 1.76}, {"w": "trabajamos", "s": 1.84, "e": 2.4}, {"w": "solos.", "s": 2.52, "e": 2.88}, {"w": "Don", "s": 3.28, "e": 3.36}, {"w": "Ancízar", "s": 3.44, "e": 3.92}, {"w": "mide,", "s": 4.0, "e": 4.56}, {"w": "traza", "s": 4.64, "e": 5.04}, {"w": "y", "s": 5.2, "e": 5.28}, {"w": "corta", "s": 5.44, "e": 5.76}, {"w": "con", "s": 5.84, "e": 5.92}, {"w": "la", "s": 5.96, "e": 6.0}, {"w": "experiencia", "s": 6.08, "e": 6.64}, {"w": "de", "s": 6.72, "e": 6.8}, {"w": "toda", "s": 6.96, "e": 7.2}, {"w": "una", "s": 7.28, "e": 7.44}, {"w": "vida.", "s": 7.52, "e": 7.84}, {"w": "María", "s": 8.32, "e": 8.56}, {"w": "te", "s": 8.64, "e": 8.72}, {"w": "atiende,", "s": 8.84, "e": 9.52}, {"w": "cose", "s": 9.56, "e": 9.76}, {"w": "botones", "s": 9.84, "e": 10.32}, {"w": "y", "s": 10.36, "e": 10.4}, {"w": "ruedos,", "s": 10.48, "e": 11.2}, {"w": "plancha", "s": 11.24, "e": 11.52}, {"w": "tu", "s": 11.6, "e": 11.68}, {"w": "prenda", "s": 11.76, "e": 12.08}, {"w": "y", "s": 12.12, "e": 12.16}, {"w": "te", "s": 12.2, "e": 12.24}, {"w": "la", "s": 12.32, "e": 12.4}, {"w": "entrega", "s": 12.48, "e": 12.8}, {"w": "lista.", "s": 12.96, "e": 13.44}, {"w": "Su", "s": 13.92, "e": 14.0}, {"w": "hijo", "s": 14.08, "e": 14.32}, {"w": "agenda", "s": 14.48, "e": 14.8}, {"w": "tu", "s": 14.88, "e": 14.96}, {"w": "cita", "s": 15.04, "e": 15.36}, {"w": "y", "s": 15.44, "e": 15.52}, {"w": "te", "s": 15.56, "e": 15.6}, {"w": "avisa", "s": 15.68, "e": 15.92}, {"w": "cuando", "s": 16.0, "e": 16.16}, {"w": "está", "s": 16.24, "e": 16.4}, {"w": "lista.", "s": 16.6, "e": 16.88}, {"w": "Cada", "s": 17.36, "e": 17.6}, {"w": "uno", "s": 17.68, "e": 17.84}, {"w": "pone", "s": 17.92, "e": 18.08}, {"w": "lo", "s": 18.16, "e": 18.24}, {"w": "suyo:", "s": 18.28, "e": 18.96}, {"w": "las", "s": 19.04, "e": 19.12}, {"w": "manos,", "s": 19.2, "e": 19.84}, {"w": "los", "s": 19.88, "e": 19.92}, {"w": "detalles", "s": 20.0, "e": 20.56}, {"w": "y", "s": 20.72, "e": 20.76}, {"w": "el", "s": 20.8, "e": 20.88}, {"w": "tiempo.", "s": 20.96, "e": 21.84}, {"w": "Así", "s": 21.92, "e": 22.08}, {"w": "tu", "s": 22.12, "e": 22.16}, {"w": "arreglo", "s": 22.24, "e": 22.56}, {"w": "sale", "s": 22.68, "e": 22.8}, {"w": "bien", "s": 22.88, "e": 23.12}, {"w": "y", "s": 23.36, "e": 23.44}, {"w": "a", "s": 23.48, "e": 23.52}, {"w": "tiempo.", "s": 23.6, "e": 24.56}, {"w": "Somos", "s": 24.64, "e": 24.8}, {"w": "un", "s": 24.88, "e": 24.96}, {"w": "negocio", "s": 25.04, "e": 25.36}, {"w": "de", "s": 25.4, "e": 25.44}, {"w": "familia.", "s": 25.52, "e": 26.32}, {"w": "Comparte", "s": 26.44, "e": 26.8}, {"w": "este", "s": 26.88, "e": 26.96}, {"w": "video", "s": 27.12, "e": 27.28}, {"w": "con", "s": 27.36, "e": 27.52}, {"w": "alguien", "s": 27.6, "e": 27.8}, {"w": "que", "s": 27.84, "e": 27.92}, {"w": "necesite", "s": 27.96, "e": 28.48}, {"w": "un", "s": 28.56, "e": 28.64}, {"w": "sastre", "s": 28.72, "e": 28.96}, {"w": "de", "s": 29.04, "e": 29.12}, {"w": "confianza.", "s": 29.24, "e": 29.92}];
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = u => 1 - Math.pow(1 - u, 3);
+const eb = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const P = (t, a, d) => clamp((t - a) / d);
+const pop = (t, a, d = .35) => eb(P(t, a, d));
+const fade = (t, a, b, d = .25) => P(t, a, d) * (1 - P(t, b - d, d));
+const NS = 'http://www.w3.org/2000/svg';
+// ---------------- personajes (busto plano) ----------------
+function bust(kind) {
+  const skin = { anc: '#d9a07a', mar: '#e3ad86', son: '#e0a47c' }[kind], skinD = '#b97f5c', ink = '#2a1d16';
+  let back = '', top = '', torso = '', extra = '';
+  if (kind === 'anc') {
+    torso = `<path d="M-175,0 L-175,-200 Q-175,-330 -50,-330 L50,-330 Q175,-330 175,-200 L175,0Z" fill="#f3ede2"/>
+      <path d="M-175,0 L-175,-200 Q-175,-318 -70,-326 L-8,-170 L8,-170 L70,-326 Q175,-318 175,-200 L175,0Z" fill="#6a4a34"/>
+      <path d="M-60,-330 Q-40,-200 -42,0" stroke="#f2c230" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M60,-330 Q40,-200 42,0" stroke="#f2c230" stroke-width="24" fill="none" stroke-linecap="round"/>
+      ${[0,1,2,3,4,5].map(i => `<rect x="-50" y="${-300 + i * 48}" width="10" height="4" fill="#2a1d16" opacity=".5"/><rect x="40" y="${-300 + i * 48}" width="10" height="4" fill="#2a1d16" opacity=".5"/>`).join('')}
+      <circle cx="0" cy="-130" r="9" fill="#e8d9bf"/><circle cx="0" cy="-80" r="9" fill="#e8d9bf"/>`;
+    back = `<ellipse cx="-98" cy="-492" rx="34" ry="46" fill="#cfccc6"/><ellipse cx="98" cy="-492" rx="34" ry="46" fill="#cfccc6"/>`;
+    extra = `<path d="M-52,-428 Q-26,-446 0,-432 Q26,-446 52,-428 Q30,-412 0,-420 Q-30,-412 -52,-428Z" fill="#cfccc6"/>
+      <g fill="none" stroke="#2a1d16" stroke-width="7"><circle cx="-40" cy="-482" r="31"/><circle cx="40" cy="-482" r="31"/><path d="M-9,-484 Q0,-492 9,-484"/></g>`;
+  } else if (kind === 'mar') {
+    back = `<path d="M-128,-300 Q-150,-470 -100,-560 Q0,-630 100,-560 Q150,-470 128,-300 Q60,-280 0,-290 Q-60,-280 -128,-300Z" fill="#3a2418"/>`;
+    torso = `<path d="M-170,0 L-170,-200 Q-170,-325 -50,-325 L50,-325 Q170,-325 170,-200 L170,0Z" fill="#8a5a9a"/>
+      <path d="M-55,-325 L0,-260 L55,-325Z" fill="#a679b5"/><circle cx="0" cy="-200" r="8" fill="#f3e6f6"/><circle cx="0" cy="-140" r="8" fill="#f3e6f6"/>`;
+    top = `<path d="M-108,-475 Q-100,-590 0,-592 Q100,-590 108,-475 Q60,-540 -20,-520 Q-70,-505 -108,-475Z" fill="#3a2418"/>`;
+    extra = `<circle cx="-104" cy="-430" r="11" fill="#e0b24a"/><circle cx="104" cy="-430" r="11" fill="#e0b24a"/>`;
+  } else {
+    torso = `<path d="M-170,0 L-170,-200 Q-170,-325 -50,-325 L50,-325 Q170,-325 170,-200 L170,0Z" fill="#e8692b"/>
+      <path d="M-48,-325 Q0,-285 48,-325" stroke="#c9541f" stroke-width="12" fill="none"/><rect x="60" y="-230" width="58" height="60" rx="10" fill="#c9541f"/>`;
+    top = [[-80,-545],[-40,-575],[5,-585],[50,-572],[85,-540],[-100,-505],[100,-505],[-20,-560],[30,-560]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="40" fill="#2e2018"/>`).join('');
+  }
+  const lips = kind === 'mar' ? '#b8434f' : ink;
+  return `<g class="bust">${back}
+    <rect x="-34" y="-390" width="68" height="80" rx="20" fill="${skinD}"/>
+    ${torso}
+    <circle cx="-103" cy="-462" r="24" fill="${skinD}"/><circle cx="103" cy="-462" r="24" fill="${skinD}"/>
+    <ellipse cx="0" cy="-470" rx="104" ry="118" fill="${skin}"/>
+    ${top}
+    <circle cx="-62" cy="-430" r="20" fill="#f08a7a" opacity=".35"/><circle cx="62" cy="-430" r="20" fill="#f08a7a" opacity=".35"/>
+    <g class="eyes"><ellipse cx="-38" cy="-482" rx="10" ry="12" fill="${ink}"/><ellipse cx="38" cy="-482" rx="10" ry="12" fill="${ink}"/></g>
+    <path d="M-56,-522 Q-38,-532 -20,-522 M20,-522 Q38,-532 56,-522" stroke="${kind === 'anc' ? '#9c978f' : ink}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M-12,-462 Q0,-440 12,-462" stroke="${skinD}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path class="mouth" d="M-34,-414 Q0,-386 34,-414" stroke="${lips}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    ${extra}
+    <g class="arm"><path d="M150,-270 Q210,-180 200,-60" stroke="${kind === 'anc' ? '#f3ede2' : kind === 'mar' ? '#8a5a9a' : '#e8692b'}" stroke-width="64" fill="none" stroke-linecap="round"/><circle cx="200" cy="-50" r="38" fill="${skin}"/></g>
+  </g>`;
+}
+function addBust(svg, kind, x, y, s) { const g = document.createElementNS(NS, 'g'); g.innerHTML = bust(kind); svg.appendChild(g); g.dataset.x = x; g.dataset.y = y; g.dataset.s = s; return g; }
+function poseBust(g, t, o = {}) { const x = +g.dataset.x, y = +g.dataset.y, s = +g.dataset.s * (o.sc ?? 1);
+  const bob = Math.sin(t * 2.4 + x) * 4; g.setAttribute('transform', `translate(${x + (o.dx || 0)},${y + bob + (o.dy || 0)}) scale(${s})`);
+  const bl = ((t * 0.7 + x * 0.001) % 1) < 0.04 ? 0.1 : 1; g.querySelector('.eyes').setAttribute('transform', `translate(0,${-482 * (1 - bl)}) scale(1,${bl})`);
+  const arm = g.querySelector('.arm'); arm.setAttribute('transform', `rotate(${o.arm || 0} 150 -270)`); }
+// ---------------- escenas ----------------
+const root = document.getElementById('root');
+function scene(bg, t0, t1, cx = 540, cy = 960) { const d = document.createElement('div'); d.className = 'sc'; d.style.background = bg; root.appendChild(d); const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`); d.appendChild(s); return { d, s, t0, t1, cx, cy }; }
+const html = (sc, h) => { const e = document.createElement('div'); e.innerHTML = h; const n = e.firstElementChild; sc.d.appendChild(n); return n; };
+const svgel = (sc, h) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = h; sc.s.appendChild(g); return g; };
+const dots = (sc, col) => svgel(sc, Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 233) % 1080}" cy="${(i * 397) % 1920}" r="${6 + (i % 3) * 4}" fill="${col}"/>`).join(''));
+// S1 portada
+const S1 = scene('#e8692b', 0, 3.1); dots(S1, 'rgba(255,255,255,.08)');
+const s1t = html(S1, `<div class="big" style="top:330px;line-height:1.2">No trabajamos<br><span style="color:#15110d;background:#ffd34d;padding:0 24px;border-radius:24px">solos</span></div>`);
+const s1sign = svgel(S1, `<g transform="translate(540,760)"><rect x="-260" y="-70" width="520" height="140" rx="36" fill="#fffaf2"/><text x="0" y="-12" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" letter-spacing="6" fill="#e8692b">SASTRERÍA</text><text x="0" y="46" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="64" fill="#15110d">MARÍA C</text></g>`);
+const b1 = [addBust(S1.s, 'mar', 230, 1960, 1.0), addBust(S1.s, 'son', 850, 1960, 1.0), addBust(S1.s, 'anc', 540, 1980, 1.12)];
+// S2 sastre
+const S2 = scene('#f6efe3', 3.1, 8.1, 180, 1500); dots(S2, 'rgba(232,105,43,.07)');
+html(S2, `<div class="chip"><small>EL SASTRE</small><b>Don Ancízar</b></div>`);
+const s2 = svgel(S2, `<g transform="translate(540,700)">
+  <rect x="-380" y="-300" width="760" height="560" rx="36" fill="#2f5d8a"/><rect x="-380" y="-300" width="760" height="560" rx="36" fill="url(#den)" opacity=".25"/>
+  <g id="tape"><rect x="-360" y="-250" width="720" height="54" rx="10" fill="#f2c230"/>${Array.from({ length: 36 }, (_, i) => `<rect x="${-350 + i * 20}" y="-250" width="4" height="${i % 5 ? 18 : 30}" fill="#7a5a10"/>`).join('')}</g>
+  <path id="chalk" d="M-250,-120 L230,-120 L250,170 L-270,170Z" fill="none" stroke="#fffaf2" stroke-width="10" stroke-dasharray="26 18" stroke-linecap="round"/>
+  <g id="cutp"><path d="M-250,-120 L230,-120 L250,170 L-270,170Z" fill="#3e72a6"/></g>
+  <g id="sci"><circle cx="-70" cy="20" r="34" fill="none" stroke="#d8342b" stroke-width="16"/><circle cx="-70" cy="-50" r="34" fill="none" stroke="#d8342b" stroke-width="16"/><path id="bl1" d="M-40,10 L120,-40 L128,-30Z" fill="#c9ced2"/><path id="bl2" d="M-40,-40 L120,10 L128,0Z" fill="#aeb4b8"/><circle cx="-20" cy="-15" r="9" fill="#555"/></g>
+</g>`);
+const chalk = s2.querySelector('#chalk'), CL = 1600; chalk.setAttribute('stroke-dasharray', `${CL}`);
+const s2badge = html(S2, `<div class="tagx" style="left:560px;top:930px;background:#15110d;color:#ffd34d;font-size:44px"><small style="color:#fff">EXPERIENCIA</small>de toda una vida</div>`);
+const b2 = addBust(S2.s, 'anc', 250, 1990, 1.25);
+// S3 María
+const S3 = scene('#efe2f2', 8.1, 13.6, 880, 1500); dots(S3, 'rgba(138,90,154,.08)');
+html(S3, `<div class="chip"><small style="color:#8a5a9a">MARÍA</small><b>Atención y acabados</b></div>`);
+const s3 = svgel(S3, `<g transform="translate(470,690)">
+  <g id="shirt"><path d="M-150,-250 L-60,-290 Q0,-250 60,-290 L150,-250 L270,-150 L200,-60 L150,-110 L150,250 L-150,250 L-150,-110 L-200,-60 L-270,-150Z" fill="#dfe8f2"/><path d="M-60,-290 L0,-200 L60,-290" fill="none" stroke="#b9c7d8" stroke-width="10"/><line x1="0" y1="-200" x2="0" y2="250" stroke="#b9c7d8" stroke-width="8"/>
+   <g id="wr" stroke="#b9c7d8" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-110,-30 q30,-20 60,0 t60,0"/><path d="M30,90 q30,-20 60,0 t50,0"/><path d="M-120,150 q30,-20 60,0"/></g>
+   <path id="hem" d="M-140,225 L140,225" stroke="#8a5a9a" stroke-width="8" stroke-dasharray="18 12" fill="none"/>
+   ${[0,1,2].map(i => `<circle class="btn" cx="0" cy="${-140 + i * 110}" r="16" fill="#6a4a34"/>`).join('')}</g>
+  <g id="ndl"><line x1="0" y1="0" x2="0" y2="-120" stroke="#9aa3a8" stroke-width="8" stroke-linecap="round"/><path d="M0,-120 Q60,-160 120,-100" stroke="#8a5a9a" stroke-width="5" fill="none"/></g>
+  <g id="iron"><path d="M-110,40 Q-110,-40 -20,-50 L110,-50 L110,40Z" fill="#e8692b"/><rect x="-120" y="30" width="240" height="22" rx="10" fill="#c9ced2"/><path d="M-40,-50 Q-30,-110 40,-110 L80,-110 L80,-50" fill="none" stroke="#15110d" stroke-width="18" stroke-linecap="round"/></g>
+  <g id="steam" fill="#fff" opacity=".9">${[0,1,2].map(i => `<circle cx="${-60 + i * 60}" cy="-170" r="24"/>`).join('')}</g>
+  <g id="ok"><rect x="-150" y="-60" width="300" height="120" rx="60" fill="#1f9d55"/><text x="0" y="22" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="64" fill="#fff">LISTA ✓</text></g>
+</g>`);
+const s3bub = html(S3, `<div class="tagx" style="left:430px;top:1000px;background:#fff;color:#8a5a9a;font-size:54px;border-radius:40px 40px 10px 40px">¡Bienvenido!</div>`);
+const b3 = addBust(S3.s, 'mar', 840, 1990, 1.25);
+// S4 hijo
+const S4 = scene('#1f3550', 13.6, 17.2, 200, 1500); dots(S4, 'rgba(255,255,255,.05)');
+html(S4, `<div class="chip"><small style="color:#2f5d8a">SU HIJO</small><b>Agenda y avisos</b></div>`);
+const s4 = svgel(S4, `<g id="cal" transform="translate(540,740)"><rect x="-330" y="-300" width="660" height="560" rx="40" fill="#fffaf2"/><path d="M-330,-260 Q-330,-300 -290,-300 L290,-300 Q330,-300 330,-260 L330,-180 L-330,-180Z" fill="#e8692b"/><text x="0" y="-222" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="54" fill="#fff">AGENDA</text>
+  ${Array.from({ length: 28 }, (_, i) => `<text x="${-270 + (i % 7) * 90}" y="${-110 + Math.floor(i / 7) * 95}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="40" fill="#2a1d16">${i + 1}</text>`).join('')}
+  <ellipse id="ring" cx="0" cy="${-110 + 2 * 95 - 14}" rx="46" ry="40" fill="none" stroke="#e8692b" stroke-width="10" stroke-dasharray="300" stroke-dashoffset="300"/></g>
+  <g id="ph" transform="translate(700,900)"><rect x="-150" y="-290" width="300" height="580" rx="44" fill="#15110d"/><rect x="-130" y="-260" width="260" height="520" rx="28" fill="#efe7da"/><rect x="-130" y="-260" width="260" height="70" rx="28" fill="#2f5d8a"/><text x="0" y="-214" text-anchor="middle" font-family="Inter" font-weight="800" font-size="24" fill="#fff">Sastrería María C</text>
+   <g id="msg"><rect x="-115" y="-150" width="230" height="120" rx="24" fill="#fff"/><text x="-95" y="-100" font-family="Inter Display" font-weight="900" font-size="30" fill="#1f9d55">¡Tu prenda</text><text x="-95" y="-60" font-family="Inter Display" font-weight="900" font-size="30" fill="#1f9d55">está lista! ✓</text></g></g>`);
+const b4 = addBust(S4.s, 'son', 240, 1990, 1.25);
+// S5 los tres
+const S5 = scene('#f6efe3', 17.2, 22.0); dots(S5, 'rgba(232,105,43,.07)');
+const s5t = html(S5, `<div class="big" style="top:260px;color:#15110d;font-size:96px">Cada uno pone<br><span style="color:#e8692b">lo suyo</span></div>`);
+const b5 = [addBust(S5.s, 'mar', 190, 1960, 0.9), addBust(S5.s, 'anc', 540, 1960, 0.95), addBust(S5.s, 'son', 890, 1960, 0.9)];
+const tg = [['MARÍA', 'LOS DETALLES', '#8a5a9a', 40, 20.0], ['DON ANCÍZAR', 'LAS MANOS', '#e8692b', 410, 19.2], ['SU HIJO', 'EL TIEMPO', '#2f5d8a', 790, 20.96]].map(([a, b, c, x, t0]) => { const e = html(S5, `<div class="tagx" style="left:${x}px;top:${t0 === 19.2 ? 900 : 960}px;background:${c};font-size:40px;padding:12px 18px"><small>${a}</small>${b}</div>`); e.dataset.t0 = t0; return e; });
+// S6 resultado
+const S6 = scene('#2f8f83', 22.0, 24.6); dots(S6, 'rgba(255,255,255,.07)');
+const s6 = svgel(S6, `<g transform="translate(540,800)"><path d="M-170,-280 L-70,-320 Q0,-275 70,-320 L170,-280 L300,-170 L220,-70 L170,-120 L170,280 L-170,280 L-170,-120 L-220,-70 L-300,-170Z" fill="#dfe8f2"/><path d="M-70,-320 L0,-220 L70,-320" fill="none" stroke="#b9c7d8" stroke-width="10"/>${[0,1,2].map(i => `<circle cx="0" cy="${-150 + i * 120}" r="18" fill="#6a4a34"/>`).join('')}<path d="M-155,255 L155,255" stroke="#8a5a9a" stroke-width="8" stroke-dasharray="18 12"/></g>
+  <g id="spk" fill="#ffd34d">${[[-330,-260],[320,-200],[-300,150],[330,220],[0,-420]].map(([x, y]) => `<path transform="translate(${540 + x},${800 + y})" d="M0,-40 L10,-10 L40,0 L10,10 L0,40 L-10,10 L-40,0 L-10,-10Z"/>`).join('')}</g>`);
+const s6st = html(S6, `<div class="tagx" style="left:250px;top:1290px;background:#ffd34d;color:#15110d;font-size:62px;transform-origin:50% 50%">BIEN Y A TIEMPO ✓</div>`);
+// S7 marca + compartir
+const S7 = scene('#e8692b', 24.6, 30.2); dots(S7, 'rgba(255,255,255,.08)');
+const brand = html(S7, `<div class="card" style="top:230px"><div style="font:800 28px Inter;letter-spacing:6px;color:#e8692b">EL SASTRE</div><div style="font:900 96px/1 'Inter Display';letter-spacing:-3px;color:#15110d;margin:8px 0 18px">DON ANCÍZAR</div><div style="height:4px;background:#15110d;margin:0 60px 18px"></div><div style="font:800 28px Inter;letter-spacing:6px;color:#e8692b">SASTRERÍA</div><div style="font:900 104px/1 'Inter Display';letter-spacing:-3px;color:#15110d">MARÍA C</div><div style="font:700 40px Inter;color:#5a4a3a;margin-top:14px">Un negocio de familia</div></div>`);
+const share = html(S7, `<div class="card" style="top:230px;background:#15110d"><div style="font:800 40px Inter;color:#fffaf2">¿Alguien busca un sastre de confianza?</div><div class="cta" style="font:900 104px/1.02 'Inter Display';letter-spacing:-3px;color:#ffd34d;margin-top:18px">COMPARTE<br>ESTE VIDEO →</div></div>`);
+const b7 = [addBust(S7.s, 'mar', 250, 1920, 1.0), addBust(S7.s, 'son', 830, 1920, 1.0), addBust(S7.s, 'anc', 540, 1940, 1.1)];
+const SC = [S1, S2, S3, S4, S5, S6, S7];
+// ---------------- subtítulos ----------------
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); if (/[.,:;?]$/.test(w.w) || cur.length >= 3 || i === WORDS.length - 1) { CH.push(cur); cur = []; } }); }
+const capEl = document.getElementById('cap');
+function caps(t) { let ch = null; for (let i = 0; i < CH.length; i++) { const c = CH[i], nx = CH[i + 1]; if (t >= c[0].s - .05 && t < (nx ? Math.min(nx[0].s - .05, c[c.length - 1].e + .6) : c[c.length - 1].e + .6)) ch = c; }
+  capEl.innerHTML = ch ? ch.map(w => `<span class="${t >= w.s - .03 && t < w.e + .08 ? 'on' : ''}">${w.w.replace(/[.:;]$/, '')}</span>`).join(' ') : ''; capEl.style.top = (t >= 24.6 ? 1060 : 1100) + 'px'; }
+// ---------------- render ----------------
+const at = (el, o, tr) => { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; };
+window.render = function (t) {
+  SC.forEach((s, i) => { const on = t >= s.t0 && t < s.t1 + 0.45; s.d.style.display = on ? 'block' : 'none'; s.d.style.zIndex = i + 1; const r = eo(P(t, s.t0, 0.45)) * 2300; s.d.style.clipPath = i === 0 ? 'none' : `circle(${r}px at ${s.cx}px ${s.cy}px)`; });
+  // S1
+  at(s1t, P(t, 0.1, .3), `scale(${lerp(.7, 1, pop(t, 0.1, .45))})`); s1sign.setAttribute('opacity', P(t, 0.9, .3));
+  b1.forEach((g, i) => poseBust(g, t, { dy: (1 - pop(t, 0.35 + i * 0.18, .45)) * 700, arm: i === 2 ? -25 * Math.sin(t * 6) * P(t, 1.2, .2) : 0 }));
+  // S2
+  poseBust(b2, t, { dy: (1 - pop(t, 3.25, .45)) * 600, arm: t > 5.4 && t < 7.1 ? -40 + 8 * Math.sin(t * 14) : -10 });
+  const tp = eo(P(t, 3.95, .55)); s2.querySelector('#tape').setAttribute('transform', `translate(${-360 * (1 - tp)},0) scale(${Math.max(.001, tp)},1)`); s2.querySelector('#tape').setAttribute('opacity', 1 - P(t, 4.9, .3));
+  chalk.setAttribute('stroke-dashoffset', CL * (1 - P(t, 4.6, .8)));
+  const cp = clamp((t - 5.45) / 1.5), segs = [[-250, -120], [230, -120], [250, 170], [-270, 170], [-250, -120]]; const L = cp * 4, si = Math.min(3, Math.floor(L)), su = L - si;
+  const sx = lerp(segs[si][0], segs[si + 1][0], su), sy = lerp(segs[si][1], segs[si + 1][1], su); const ang = Math.atan2(segs[si + 1][1] - segs[si][1], segs[si + 1][0] - segs[si][0]) * 180 / Math.PI;
+  const sci = s2.querySelector('#sci'); sci.setAttribute('transform', `translate(${sx},${sy}) rotate(${ang}) scale(${P(t, 5.3, .2)})`); sci.setAttribute('opacity', t < 7.0 ? 1 : 1 - P(t, 7.0, .2));
+  const op = Math.abs(Math.sin(t * 12)) * 12; s2.querySelector('#bl1').setAttribute('transform', `rotate(${-op} -20 -15)`); s2.querySelector('#bl2').setAttribute('transform', `rotate(${op} -20 -15)`);
+  const lift = eb(P(t, 7.0, .5)); s2.querySelector('#cutp').setAttribute('transform', `translate(${40 * lift},${-60 * lift}) rotate(${-6 * lift})`); s2.querySelector('#cutp').setAttribute('opacity', P(t, 6.95, .1));
+  at(s2badge, fade(t, 6.1, 8.0), `scale(${pop(t, 6.1)}) rotate(-3deg)`);
+  // S3
+  poseBust(b3, t, { dy: (1 - pop(t, 8.25, .45)) * 600, arm: t < 9.5 ? -60 + 15 * Math.sin(t * 10) : (t < 12.4 ? -35 + 6 * Math.sin(t * 9) : -50) });
+  at(s3bub, fade(t, 8.4, 9.6), `scale(${pop(t, 8.4)})`);
+  s3.querySelectorAll('.btn').forEach((b, i) => { const a = pop(t, 9.84 + i * 0.16, .3); b.setAttribute('transform', `translate(0,${-140 + i * 110}) scale(${a}) translate(0,${140 - i * 110})`); });
+  const nd = s3.querySelector('#ndl'), ni = Math.min(2, Math.floor((t - 9.6) / 0.25)); nd.setAttribute('opacity', fade(t, 9.55, 11.2, .15)); const nx = t < 10.45 ? 0 : lerp(-140, 140, P(t, 10.45, .7)), ny = t < 10.45 ? -140 + Math.max(0, ni) * 110 : 225; nd.setAttribute('transform', `translate(${nx},${ny - 20 * Math.abs(Math.sin(t * 14))})`);
+  const hem = s3.querySelector('#hem'); hem.setAttribute('stroke-dasharray', '18 12'); hem.setAttribute('opacity', P(t, 10.45, .2)); hem.style.clipPath = `inset(0 ${100 - 100 * P(t, 10.45, .7)}% 0 0)`;
+  const ir = s3.querySelector('#iron'), ip = P(t, 11.2, 1.2); ir.setAttribute('opacity', fade(t, 11.1, 12.45, .15)); ir.setAttribute('transform', `translate(${-60 + 140 * Math.sin(ip * Math.PI * 2.5)},${40 + 60 * ip})`);
+  s3.querySelector('#steam').setAttribute('opacity', fade(t, 11.3, 12.4) * (0.6 + 0.4 * Math.sin(t * 9))); s3.querySelector('#steam').setAttribute('transform', `translate(${-60 + 140 * Math.sin(ip * Math.PI * 2.5)},${40 + 60 * ip - 30 * ((t * 2) % 1)})`);
+  s3.querySelector('#wr').setAttribute('opacity', 1 - P(t, 11.4, .9));
+  const fo = eo(P(t, 12.45, .4)); s3.querySelector('#shirt').setAttribute('transform', `translate(${260 * P(t, 12.9, .5)},${120 * fo}) scale(${1 - 0.35 * fo},${1 - 0.55 * fo})`);
+  const ok = s3.querySelector('#ok'); ok.setAttribute('opacity', P(t, 12.9, .15)); ok.setAttribute('transform', `translate(-30,-120) scale(${pop(t, 12.9)})`);
+  // S4
+  poseBust(b4, t, { dy: (1 - pop(t, 13.75, .45)) * 600, arm: t > 15.3 ? -70 : -20 });
+  s4.querySelector('#cal').setAttribute('transform', `translate(${540 - 60 * P(t, 15.3, .4)},${740 - 40 * P(t, 15.3, .4)}) scale(${pop(t, 13.85) * (1 - 0.25 * eo(P(t, 15.3, .4)))})`);
+  s4.querySelector('#ring').setAttribute('stroke-dashoffset', 300 * (1 - eo(P(t, 14.45, .45))));
+  const ph = s4.querySelector('#ph'); ph.setAttribute('transform', `translate(720,${lerp(2400, 1000, eb(P(t, 15.25, .5)))}) rotate(${6 - 6 * P(t, 15.25, .5)})`);
+  s4.querySelector('#msg').setAttribute('transform', `translate(0,${30 * (1 - pop(t, 15.65))}) scale(${pop(t, 15.65)})`); s4.querySelector('#msg').setAttribute('opacity', P(t, 15.6, .1));
+  // S5
+  at(s5t, P(t, 17.35, .3), `scale(${lerp(.8, 1, pop(t, 17.35))})`);
+  b5.forEach((g, i) => poseBust(g, t, { dy: (1 - pop(t, 17.45 + i * 0.15, .45)) * 600, arm: tg.some(e => +e.dataset.t0 <= t) && t > [20.0, 19.2, 20.96][i] ? -55 + 10 * Math.sin(t * 8) : 0 }));
+  tg.forEach(e => { const t0 = +e.dataset.t0; at(e, P(t, t0, .15), `scale(${pop(t, t0)}) rotate(${t0 === 19.2 ? 2 : -3}deg)`); });
+  // S6
+  s6.querySelector('#spk').setAttribute('opacity', P(t, 22.5, .2) * (0.6 + 0.4 * Math.sin(t * 10))); s6.setAttribute('transform', `translate(540,800) scale(${pop(t, 22.05, .5)}) translate(-540,-800)`);
+  at(s6st, P(t, 22.85, .15), `scale(${lerp(2.2, 1, eo(P(t, 22.85, .25)))}) rotate(-6deg)`);
+  // S7
+  at(brand, fade(t, 24.7, 26.45, .2), `translate(0,${40 * (1 - eo(P(t, 24.7, .4)))}px)`); at(share, P(t, 26.4, .2), `scale(${lerp(.85, 1, pop(t, 26.4))})`);
+  share.querySelector('.cta').style.transform = `scale(${1 + 0.04 * Math.sin(t * 7) * P(t, 26.8, .2)})`;
+  b7.forEach((g, i) => poseBust(g, t, { dy: (1 - pop(t, 24.75 + i * 0.12, .45)) * 700, arm: t > 26.4 ? -45 + 12 * Math.sin(t * 7 + i) : 0 }));
+  caps(t);
+};
+document.fonts.ready.then(() => window.render(0));
+</script></body></html>
