@@ -37,9 +37,9 @@ function bust(kind) {
       <path d="M-60,-330 Q-40,-200 -42,0" stroke="#f2c230" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M60,-330 Q40,-200 42,0" stroke="#f2c230" stroke-width="24" fill="none" stroke-linecap="round"/>
       ${[0,1,2,3,4,5].map(i => `<rect x="-50" y="${-300 + i * 48}" width="10" height="4" fill="#2a1d16" opacity=".5"/><rect x="40" y="${-300 + i * 48}" width="10" height="4" fill="#2a1d16" opacity=".5"/>`).join('')}
       <circle cx="0" cy="-130" r="9" fill="#e8d9bf"/><circle cx="0" cy="-80" r="9" fill="#e8d9bf"/>`;
-    back = `<ellipse cx="-98" cy="-492" rx="34" ry="46" fill="#cfccc6"/><ellipse cx="98" cy="-492" rx="34" ry="46" fill="#cfccc6"/>`;
-    extra = `<path d="M-52,-428 Q-26,-446 0,-432 Q26,-446 52,-428 Q30,-412 0,-420 Q-30,-412 -52,-428Z" fill="#cfccc6"/>
-      <g fill="none" stroke="#2a1d16" stroke-width="7"><circle cx="-40" cy="-482" r="31"/><circle cx="40" cy="-482" r="31"/><path d="M-9,-484 Q0,-492 9,-484"/></g>`;
+    back = `<ellipse cx="-96" cy="-500" rx="26" ry="52" fill="#1c1714"/><ellipse cx="96" cy="-500" rx="26" ry="52" fill="#1c1714"/>`;
+    top = `<path d="M-106,-480 Q-112,-588 0,-596 Q112,-588 106,-480 Q96,-540 40,-548 Q0,-532 -40,-548 Q-96,-540 -106,-480Z" fill="#1c1714"/>`;
+    extra = `<g fill="none" stroke="#2a1d16" stroke-width="7"><circle cx="-40" cy="-482" r="31"/><circle cx="40" cy="-482" r="31"/><path d="M-9,-484 Q0,-492 9,-484"/></g>`;
   } else if (kind === 'mar') {
     back = `<path d="M-128,-300 Q-150,-470 -100,-560 Q0,-630 100,-560 Q150,-470 128,-300 Q60,-280 0,-290 Q-60,-280 -128,-300Z" fill="#3a2418"/>`;
     torso = `<path d="M-170,0 L-170,-200 Q-170,-325 -50,-325 L50,-325 Q170,-325 170,-200 L170,0Z" fill="#8a5a9a"/>
@@ -49,6 +49,7 @@ function bust(kind) {
   } else {
     torso = `<path d="M-170,0 L-170,-200 Q-170,-325 -50,-325 L50,-325 Q170,-325 170,-200 L170,0Z" fill="#e8692b"/>
       <path d="M-48,-325 Q0,-285 48,-325" stroke="#c9541f" stroke-width="12" fill="none"/><rect x="60" y="-230" width="58" height="60" rx="10" fill="#c9541f"/>`;
+    extra = `<path d="M-104,-470 Q-104,-350 0,-342 Q104,-350 104,-470 Q92,-420 60,-404 Q30,-392 0,-394 Q-30,-392 -60,-404 Q-92,-420 -104,-470Z" fill="#2e2018"/><path d="M-40,-426 Q0,-440 40,-426" stroke="#2e2018" stroke-width="12" fill="none" stroke-linecap="round"/>`;
     top = [[-80,-545],[-40,-575],[5,-585],[50,-572],[85,-540],[-100,-505],[100,-505],[-20,-560],[30,-560]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="40" fill="#2e2018"/>`).join('');
   }
   const lips = kind === 'mar' ? '#b8434f' : ink;
@@ -60,7 +61,7 @@ function bust(kind) {
     ${top}
     <circle cx="-62" cy="-430" r="20" fill="#f08a7a" opacity=".35"/><circle cx="62" cy="-430" r="20" fill="#f08a7a" opacity=".35"/>
     <g class="eyes"><ellipse cx="-38" cy="-482" rx="10" ry="12" fill="${ink}"/><ellipse cx="38" cy="-482" rx="10" ry="12" fill="${ink}"/></g>
-    <path d="M-56,-522 Q-38,-532 -20,-522 M20,-522 Q38,-532 56,-522" stroke="${kind === 'anc' ? '#9c978f' : ink}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M-56,-522 Q-38,-532 -20,-522 M20,-522 Q38,-532 56,-522" stroke="${ink}" stroke-width="8" fill="none" stroke-linecap="round"/>
     <path d="M-12,-462 Q0,-440 12,-462" stroke="${skinD}" stroke-width="8" fill="none" stroke-linecap="round"/>
     <path class="mouth" d="M-34,-414 Q0,-386 34,-414" stroke="${lips}" stroke-width="9" fill="none" stroke-linecap="round"/>
     ${extra}
@@ -113,7 +114,7 @@ const s3bub = html(S3, `<div class="tagx" style="left:430px;top:1000px;backgroun
 const b3 = addBust(S3.s, 'mar', 840, 1990, 1.25);
 // S4 hijo
 const S4 = scene('#1f3550', 13.6, 17.2, 200, 1500); dots(S4, 'rgba(255,255,255,.05)');
-html(S4, `<div class="chip"><small style="color:#2f5d8a">SU HIJO</small><b>Agenda y avisos</b></div>`);
+html(S4, `<div class="chip"><small style="color:#2f5d8a">SANTIAGO · SU HIJO</small><b>Agenda y avisos</b></div>`);
 const s4 = svgel(S4, `<g id="cal" transform="translate(540,740)"><rect x="-330" y="-300" width="660" height="560" rx="40" fill="#fffaf2"/><path d="M-330,-260 Q-330,-300 -290,-300 L290,-300 Q330,-300 330,-260 L330,-180 L-330,-180Z" fill="#e8692b"/><text x="0" y="-222" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="54" fill="#fff">AGENDA</text>
   ${Array.from({ length: 28 }, (_, i) => `<text x="${-270 + (i % 7) * 90}" y="${-110 + Math.floor(i / 7) * 95}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="40" fill="#2a1d16">${i + 1}</text>`).join('')}
   <ellipse id="ring" cx="0" cy="${-110 + 2 * 95 - 14}" rx="46" ry="40" fill="none" stroke="#e8692b" stroke-width="10" stroke-dasharray="300" stroke-dashoffset="300"/></g>
@@ -124,7 +125,7 @@ const b4 = addBust(S4.s, 'son', 240, 1990, 1.25);
 const S5 = scene('#f6efe3', 17.2, 22.0); dots(S5, 'rgba(232,105,43,.07)');
 const s5t = html(S5, `<div class="big" style="top:260px;color:#15110d;font-size:96px">Cada uno pone<br><span style="color:#e8692b">lo suyo</span></div>`);
 const b5 = [addBust(S5.s, 'mar', 190, 1960, 0.9), addBust(S5.s, 'anc', 540, 1960, 0.95), addBust(S5.s, 'son', 890, 1960, 0.9)];
-const tg = [['MARÍA', 'LOS DETALLES', '#8a5a9a', 40, 20.0], ['DON ANCÍZAR', 'LAS MANOS', '#e8692b', 410, 19.2], ['SU HIJO', 'EL TIEMPO', '#2f5d8a', 790, 20.96]].map(([a, b, c, x, t0]) => { const e = html(S5, `<div class="tagx" style="left:${x}px;top:${t0 === 19.2 ? 900 : 960}px;background:${c};font-size:40px;padding:12px 18px"><small>${a}</small>${b}</div>`); e.dataset.t0 = t0; return e; });
+const tg = [['MARÍA', 'LOS DETALLES', '#8a5a9a', 40, 20.0], ['DON ANCÍZAR', 'LAS MANOS', '#e8692b', 410, 19.2], ['SANTIAGO', 'EL TIEMPO', '#2f5d8a', 790, 20.96]].map(([a, b, c, x, t0]) => { const e = html(S5, `<div class="tagx" style="left:${x}px;top:${t0 === 19.2 ? 900 : 960}px;background:${c};font-size:40px;padding:12px 18px"><small>${a}</small>${b}</div>`); e.dataset.t0 = t0; return e; });
 // S6 resultado
 const S6 = scene('#2f8f83', 22.0, 24.6); dots(S6, 'rgba(255,255,255,.07)');
 const s6 = svgel(S6, `<g transform="translate(540,800)"><path d="M-170,-280 L-70,-320 Q0,-275 70,-320 L170,-280 L300,-170 L220,-70 L170,-120 L170,280 L-170,280 L-170,-120 L-220,-70 L-300,-170Z" fill="#dfe8f2"/><path d="M-70,-320 L0,-220 L70,-320" fill="none" stroke="#b9c7d8" stroke-width="10"/>${[0,1,2].map(i => `<circle cx="0" cy="${-150 + i * 120}" r="18" fill="#6a4a34"/>`).join('')}<path d="M-155,255 L155,255" stroke="#8a5a9a" stroke-width="8" stroke-dasharray="18 12"/></g>
