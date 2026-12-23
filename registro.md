@@ -45,3 +45,5 @@ Puntos por etiqueta: guardar +2, variación +1, descartar −2. técnico +2, lí
 
 ## Hallazgos y vistos
 - 2026-12-17: /blueprint presentado. Lorens eligió "Guardarlo y probarlo con voz de ElevenLabs". Voz usada: Alvaro (ver salidas/voz.txt).
+| /comic-popart (viñeta con trazo negro, trama de puntos, estallido y letras con borde) | 2d, plano, comic, sastreria | probado | 1 | 2026-12-23 | salidas/ruedo-2d: gancho, antes/después y cierre. Combinado con /plano-2d. Sin métricas de viralidad verificadas |
+| /plano-2d + /blueprint (evolución: la prenda plana pasa a plano técnico con barrido, regla y cotas) | 2d, plano, técnico, sastreria | probado | 1 | 2026-12-23 | salidas/ruedo-2d: bajar ruedo en 3 pasos. Voz unida de bajar-ruedo y cambio-bolsillos-v3 (0 créditos). Base reutilizable: tools/plano2d_base.py |
