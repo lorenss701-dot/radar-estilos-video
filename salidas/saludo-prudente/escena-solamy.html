@@ -313,6 +313,16 @@ window.render = function (t) {
   ui(t); composer.render();
 };
 
+// cierre: la placa del logo crece y muestra la frase final
+const lg = document.getElementById('logo'), fin = document.createElement('div');
+fin.style.cssText = 'text-align:center;font:900 74px/1.04 "Inter Display","Inter",sans-serif;letter-spacing:-2.5px;color:#253f73;white-space:nowrap;position:absolute;left:0;right:0;bottom:62px';
+fin.innerHTML = 'En <span style="color:#0f76bc">Solamy</span><br>tenemos esto<br>presente'; lg.appendChild(fin);
+const base = window.render, FIN = 24.72;
+window.render = function (t) { base(t); const u = sm((t - FIN) / .5), im = lg.firstElementChild;
+  lg.style.left = lerp(370, 155, u) + 'px'; lg.style.width = lerp(340, 770, u) + 'px'; lg.style.top = lerp(196, 300, u) + 'px'; lg.style.height = lerp(202, 760, u) + 'px'; lg.style.borderRadius = lerp(34, 56, u) + 'px';
+  im.style.width = lerp(308, 690, u) + 'px'; im.style.transform = `translateY(${lerp(0, -140, u)}px)`; fin.style.opacity = sm((t - FIN - .3) / .3); fin.style.transform = `translateY(${24 * (1 - sm((t - FIN - .3) / .35))}px)`;
+  if (u > 0) { document.getElementById('share').style.opacity = 1 - sm((t - FIN) / .3); capEl.style.opacity = 1 - sm((t - FIN) / .3); } else capEl.style.opacity = 1; };
+
 await document.fonts.ready;
 window.render(0);
 </script></body></html>
