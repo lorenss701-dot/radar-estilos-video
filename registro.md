@@ -41,7 +41,7 @@ Estados: `referencia` · `propuesto` · `guardado` · `descartado`. "Usos" cuent
 - Bento / neobrutal de datos
 
 ## Perfil de gustos (lo actualiza /decision)
-Puntos por etiqueta: guardar +2, variación +1, descartar −2. técnico +2, líneas +2, plano +2 (guardó /blueprint); 3d +2, producto +2 (pidió three.js); realista +2, estudio +2, vista-explotada +2 (pidió más realismo).
+Puntos por etiqueta: guardar +2, variación +1, descartar −2. técnico +2, líneas +2, plano +2 (guardó /blueprint); 3d +2, producto +2 (pidió three.js); realista +2, estudio +2, vista-explotada +2 (pidió más realismo); pixel +2, corte +2, capas +2, zoom +2, antes-despues +2, 2d +2 (guardó /corte-pixel).
 
 ## Hallazgos y vistos
 - 2026-12-17: /blueprint presentado. Lorens eligió "Guardarlo y probarlo con voz de ElevenLabs". Voz usada: Alvaro (ver salidas/voz.txt).
@@ -54,4 +54,4 @@ Puntos por etiqueta: guardar +2, variación +1, descartar −2. técnico +2, lí
 | /papel-2d (recortes de papel en capas, con sombra, grano y hojas que entran deslizándose) | 2d, plano, papel, recortes, sastreria | probado | 1 | 2026-12-23 | salidas/cintura-2d: ajustar la cintura del pantalón. Voz Alvaro, 435 créditos. Sin métricas de viralidad verificadas |
 | /tiza-2d (trazos de tiza de sastre que se dibujan solos sobre paño oscuro; la tiza barre la pantalla entre escenas) | 2d, tiza, trazo, paño, sastreria | probado | 1 | 2026-12-24 | salidas/mangas-2d: acortar mangas de camisa conservando el puño. Voz Alvaro, 425 créditos. Sin métricas de viralidad verificadas |
 | /bordado-2d (figuras de hilo con puntada satinada dentro de un bastidor que se abre entre escenas) | 2d, bordado, hilo, bastidor, sastreria | probado | 1 | 2026-12-24 | salidas/camisa-2d: entallar camisa ancha. Voz Alvaro, 409 créditos. Sin métricas de viralidad verificadas |
-| /corte-pixel (pixel art con corte por dentro: la cámara entra hasta las capas del material, se daña paso a paso y vuelve a la vista general) | 2d, pixel, corte, capas, zoom, antes-despues | propuesto | 0 | 2026-12-30 | Referencia enviada por Lorens ("How an engine dies without oil", 24 s, rótulos cortos en inglés). Lorens reporta que está siendo viral; sin métricas verificadas |
+| /corte-pixel (pixel art con corte por dentro: la cámara entra hasta las capas del material, se daña paso a paso y vuelve a la vista general) | 2d, pixel, corte, capas, zoom, antes-despues | guardado | 1 | 2026-12-30 | Referencia enviada por Lorens ("How an engine dies without oil", 24 s, rótulos cortos en inglés). Lorens reporta que está siendo viral; sin métricas verificadas. Video: salidas/jean-pixel, voz reutilizada de jean-2d (0 créditos) |
