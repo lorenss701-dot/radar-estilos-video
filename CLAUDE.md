@@ -8,6 +8,8 @@ Repo de Lorens para descubrir, probar y registrar estilos de video/animación he
 - Todo estilo propuesto debe poder hacerse con Claude Pro desde el chat o Claude Code móvil. Descartar lo que exija herramientas de pago obligatorias, Blender, After Effects o escritorio pesado. Única excepción acordada: locución con ElevenLabs (gasta créditos de la cuenta ElevenLabs del usuario).
 - No repetir estilos ya listados en `registro.md` (salvo evolución/combinación nueva). Los 6 de referencia ya están ahí.
 - Ser honesto sobre viralidad: si la fuente es un repo/blog sin métricas, decirlo.
+- **Estilo por defecto: pixel** (`/corte-pixel`, como `salidas/vestido-pixel`). Lorens (2026-12-31): "de ahora en adelante así con estilo de pixel". Otro estilo solo si él lo pide. No confundir con `/juego-retro` (videojuego), que gustó menos.
+- Para repetir un video que funcionó: mismo caso, versión mejorada (gancho visual en el primer segundo, más corto, cierre "guárdalo"), no copia.
 - Videos siempre 9:16 (1080x1920) y **con locución sincronizada** (ver skill `locucion`).
 
 ## Nichos (completar con 5-10 líneas cada uno)
