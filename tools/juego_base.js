@@ -1,0 +1,40 @@
+// Base del estilo /juego-retro: lienzo real de 180x320 ampliado x6, solo rectángulos enteros, sprites con contorno automático, HUD y transición de mosaico.
+const W = 180, H = 320, INK = '#141428';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), P = (t, a, d) => clamp((t - a) / d), lerp = (a, b, u) => a + (b - a) * u, io = u => u * u * (3 - 2 * u);
+const rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, I = Math.round;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; return x; };
+const out = document.getElementById('c').getContext('2d', { willReadFrequently: true }); out.imageSmoothingEnabled = false;
+let g = out; // lienzo activo
+const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(I(x), I(y), I(w), I(h)); };
+const E = (cx, cy, rx, ry, col) => { g.fillStyle = col; for (let y = -I(ry); y <= I(ry); y++) { const w = I(rx * Math.sqrt(Math.max(0, 1 - (y / (ry + .5)) ** 2))); g.fillRect(I(cx) - w, I(cy) + y, w * 2 + 1, 1); } };
+const T = (y0, y1, a0, b0, a1, b1, col) => { g.fillStyle = col; y0 = I(y0); y1 = I(y1); for (let y = y0; y < y1; y++) { const u = (y - y0) / Math.max(1, y1 - y0 - 1), a = I(lerp(a0, a1, u)), b = I(lerp(b0, b1, u)); g.fillRect(a, y, b - a, 1); } };
+const L = (x0, y0, x1, y1, col, w = 1) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) R(lerp(x0, x1, i / n), lerp(y0, y1, i / n), w, w, col); };
+const CK = (x, y, w, h, col) => { g.fillStyle = col; for (let j = 0; j < h; j++) for (let i = (j & 1); i < w; i += 2) g.fillRect(I(x) + i, I(y) + j, 1, 1); };
+// sprite: dibuja en un lienzo aparte, le pone contorno de 1 px y lo pega ampliado k veces
+const SB = mk(96, 96);
+function sprite(x, y, k, fn, o = {}) { const prev = g; g = SB; SB.clearRect(0, 0, 96, 96); fn(); g = prev; const D = SB.getImageData(0, 0, 96, 96), a = D.data, s = new Uint8Array(9216); for (let i = 0; i < 9216; i++) s[i] = a[i * 4 + 3] > 127 ? 1 : 0;
+  for (let yy = 1; yy < 95; yy++) for (let xx = 1; xx < 95; xx++) { const i = yy * 96 + xx; if (!s[i] && (s[i - 1] || s[i + 1] || s[i - 96] || s[i + 96])) { a[i * 4] = 20; a[i * 4 + 1] = 20; a[i * 4 + 2] = 40; a[i * 4 + 3] = 255; } else if (o.flash && s[i]) a[i * 4] = a[i * 4 + 1] = a[i * 4 + 2] = 255; }
+  SB.putImageData(D, 0, 0); g.save(); g.imageSmoothingEnabled = false; g.translate(I(x), I(y)); if (o.rot) g.rotate(o.rot * Math.PI / 2); g.scale(o.flip ? -k : k, k); g.drawImage(SB.canvas, -48, -90); g.restore(); }
+// texto nítido (sin suavizado)
+const TB = mk(W, 24);
+function txt(s0, x, y, size, col, o = {}) { const s = s0.replace(/Í/g, 'I').replace(/Á/g, 'A').replace(/É/g, 'E').replace(/Ó/g, 'O').replace(/Ú/g, 'U'), u = size / 8, w = s.length * size; x = I(o.left ? x : x - w / 2); y = I(y);
+  TB.clearRect(0, 0, W, 24); TB.font = size + 'px PX'; TB.letterSpacing = '0.01px'; TB.textBaseline = 'top'; TB.fillStyle = col; TB.fillText(s, 0, 4); [...s0].forEach((q, i) => { if ('ÍÁÉÓÚ'.includes(q)) { TB.fillRect((i * 8 + 4) * u, 4 - 2 * u, 2 * u, u); TB.fillRect((i * 8 + 3) * u, 4 - u, 2 * u, u); } });
+  const D = TB.getImageData(0, 0, W, 24), a = D.data; for (let i = 3; i < a.length; i += 4) a[i] = a[i] > 110 ? 255 : 0; TB.putImageData(D, 0, 0);
+  if (o.b !== 0) { const S = mk(W, 24); S.drawImage(TB.canvas, 0, 0); S.globalCompositeOperation = 'source-in'; S.fillStyle = INK; S.fillRect(0, 0, W, 24); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 2; j++) g.drawImage(S.canvas, x + i, y - 4 + j); } g.drawImage(TB.canvas, x, y - 4); }
+const CH = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const n = WORDS[i + 1]; if (/[.,:;?!…]$/.test(w.w) || cur.length >= 3 || !n || cur.concat(n).map(q => q.w).join(' ').length > 19) { CH.push(cur); cur = []; } }); }
+function caps(t) { for (let i = 0; i < CH.length; i++) { const c = CH[i], n = CH[i + 1], e = Math.min(c[c.length - 1].e + .35, n ? n[0].s - .03 : 99); if (t < c[0].s - .03 || t >= e) continue; const cl = w => w.w.replace(/[.,:;…]$/, ''), full = c.map(cl).join(' '); let x = 90 - full.length * 4; R(x - 5, 232, full.length * 8 + 9, 17, '#f6f1e0'); R(x - 4, 233, full.length * 8 + 7, 15, INK); c.forEach(w => { const s = cl(w); txt(s, x, 237, 8, t >= w.s - .03 && t < w.e + .06 ? '#f5c531' : '#f6f1e0', { left: 1, b: 0 }); x += (s.length + 1) * 8; }); } }
+const panel = (x, y, w, h, bg = '#22508c') => { R(x, y, w, h, INK); R(x + 1, y + 1, w - 2, h - 2, '#f6f1e0'); R(x + 2, y + 2, w - 4, h - 4, bg); };
+function bar(x, y, w, u, col, name) { txt(name, x, y - 10, 8, '#f6f1e0', { left: 1 }); R(x, y, w, 8, INK); R(x + 1, y + 1, w - 2, 6, '#3c4672'); for (let i = 0; i < Math.floor((w - 3) / 5); i++) if (i < u * Math.floor((w - 3) / 5)) { R(x + 2 + i * 5, y + 2, 4, 4, col); R(x + 2 + i * 5, y + 2, 4, 1, '#ffffff'); } }
+const MB = mk(W, H);
+function mosaic(n) { if (n <= 1) return; const w = Math.ceil(W / n), h = Math.ceil(H / n); MB.imageSmoothingEnabled = true; MB.clearRect(0, 0, W, H); MB.drawImage(g.canvas, 0, 0, W, H, 0, 0, w, h); g.drawImage(MB.canvas, 0, 0, w, h, 0, 0, w * n, h * n); }
+// ---------- personajes: origen (48,90) = piso ----------
+const SK = '#e0a878', SD = '#b97f5c';
+function face(kind, x, y, o = {}) { // cabeza de frente, centro x,y
+  const h = { anc: '#1c1714', mar: '#4a2c1c', son: '#2e2018', hero: '#5a3626' }[kind]; if (kind === 'mar') { R(x - 12, y - 6, 25, 24, h); R(x - 10, y + 17, 21, 3, h); }
+  R(x - 11, y - 1, 23, 5, SD); R(x - 9, y - 10, 19, 21, SK); R(x - 8, y + 11, 17, 1, SK); R(x + 7, y - 6, 3, 17, SD);
+  if (kind === 'son') { [[-10, -13, 7], [-5, -15, 8], [1, -15, 8], [5, -12, 7]].forEach(([a, b, w]) => R(x + a, y + b, w, 7, h)); R(x - 11, y - 9, 3, 7, h); R(x + 9, y - 9, 3, 7, h); R(x - 9, y + 3, 19, 9, h); R(x - 6, y + 11, 13, 3, h); } else if (kind === 'mar') { R(x - 10, y - 12, 21, 6, h); R(x - 11, y - 9, 4, 20, h); R(x + 8, y - 9, 4, 20, h); R(x + 2, y - 7, 7, 2, h); } else { R(x - 10, y - 13, 21, 6, h); R(x - 11, y - 9, 3, 7, h); R(x + 9, y - 9, 3, 7, h); if (kind === 'hero') { R(x - 6, y - 15, 13, 3, h); R(x + 3, y - 7, 6, 2, h); } }
+  const ey = o.sad ? 0 : 0; if (o.shut) { R(x - 6, y, 4, 1, INK); R(x + 3, y, 4, 1, INK); } else { R(x - 5, y - 2 + ey, 3, 4, INK); R(x + 3, y - 2 + ey, 3, 4, INK); R(x - 5, y - 2, 1, 1, '#ffffff'); R(x + 3, y - 2, 1, 1, '#ffffff'); } if (o.sad) { R(x - 7, y - 5, 3, 1, h); R(x - 5, y - 6, 3, 1, h); R(x + 3, y - 6, 3, 1, h); R(x + 5, y - 5, 3, 1, h); }
+  if (kind === 'anc') { for (const q of [-8, 1]) { R(x + q, y - 4, 8, 1, INK); R(x + q, y + 3, 8, 1, INK); R(x + q, y - 4, 1, 8, INK); R(x + q + 7, y - 4, 1, 8, INK); } R(x, y - 1, 2, 1, INK); }
+  if (o.open) { R(x - 2, y + 5, 5, 4, '#7a2318'); R(x - 1, y + 7, 3, 2, '#e23b3b'); } else if (o.sad) { R(x - 2, y + 6, 5, 1, '#7a2318'); R(x - 3, y + 7, 1, 1, '#7a2318'); R(x + 3, y + 7, 1, 1, '#7a2318'); } else { const m = kind === 'son' ? '#f6f1e0' : '#a93240'; R(x - 3, y + 5, 1, 1, m); R(x - 2, y + 6, 5, 1, m); R(x + 3, y + 5, 1, 1, m); } if (kind === 'mar') { R(x - 9, y + 7, 2, 2, '#f5c531'); R(x + 9, y + 7, 2, 2, '#f5c531'); } }
+function npc(kind, f = 0) { const b = f & 1, c1 = { anc: '#6a4a34', mar: '#8a5a9a', son: '#e8692b' }[kind], c2 = { anc: '#4a3222', mar: '#5f3a70', son: '#b8431f' }[kind]; R(40, 76, 7, 12, '#2c3158'); R(50, 76, 7, 12, '#2c3158'); R(38, 87, 9, 3, '#3a2418'); R(50, 87, 9, 3, '#3a2418');
+  R(36, 52 + b, 25, 25 - b, c1); R(56, 52 + b, 5, 25 - b, c2); R(31, 54 + b, 5, 16, kind === 'anc' ? '#c3d3e6' : c1); R(61, 54 + b, 5, 16, kind === 'anc' ? '#c3d3e6' : c2); R(31, 70 + b, 5, 4, SK); R(61, 70 + b, 5, 4, SK); if (kind === 'anc') { R(45, 52 + b, 7, 12, '#c3d3e6'); R(40, 52 + b, 3, 22, '#f5c531'); R(54, 52 + b, 3, 22, '#f5c531'); for (let i = 0; i < 5; i++) { R(40, 55 + b + i * 4, 2, 1, INK); R(54, 55 + b + i * 4, 2, 1, INK); } } if (kind === 'mar') { R(45, 52 + b, 7, 3, SK); R(48, 58 + b, 1, 2, '#f6f1e0'); R(48, 64 + b, 1, 2, '#f6f1e0'); } face(kind, 48, 40 + b); }
