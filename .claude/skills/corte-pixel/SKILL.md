@@ -14,6 +14,9 @@ Estilo: lienzo de 360x640 ampliado x3 sin suavizado, paleta fija con tramado Bay
 4. Reglas: todo es función pura de `t`; textos entre y=60 y y=505 del lienzo (los botones de Instagram tapan más abajo); no poner un rótulo que contradiga la voz.
 5. `python3 generar.py` y render por tramos en paralelo con `T0` y `DURATION`; unir con ffmpeg y verificar con `ffprobe`.
 
+## Historia de cliente (la versión que más gustó)
+Copiar `salidas/chaqueta-pixel/`: el cliente cuenta en primera persona el problema, los intentos fallidos, la visita y el resultado; Alvaro cierra. Personaje dibujado, un corte por dentro para el daño y otro para el arreglo. Ayudas en `tools/pixel_escenas.js`. Terminar con "Historia recreada".
+
 ## Ideas por nicho (sin datos de residentes)
 - Sastrería: botón que se afloja, cremallera que se desdienta, ruedo que se deshilacha.
 - Montesol: bajante que se tapa con aceite de cocina, humedad que entra por una fisura.
