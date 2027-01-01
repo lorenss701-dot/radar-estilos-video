@@ -10,6 +10,7 @@ Repo de Lorens para descubrir, probar y registrar estilos de video/animación he
 - Ser honesto sobre viralidad: si la fuente es un repo/blog sin métricas, decirlo.
 - **Estilo por defecto: pixel** (`/corte-pixel`, como `salidas/vestido-pixel`). Lorens (2026-12-31): "de ahora en adelante así con estilo de pixel". Otro estilo solo si él lo pide. No confundir con `/juego-retro` (videojuego), que gustó menos.
 - Para repetir un video que funcionó: mismo caso, versión mejorada (gancho visual en el primer segundo, más corto, cierre "guárdalo"), no copia.
+- **Guion de sastrería** (pedido de Lorens, 2027-01-01): historia del cliente, un dato útil e interesante (verdadero y comprobable), y luego la Sastrería María C donde don Ancízar, Santiago y María dan la solución y cuidan la ropa. Modelo: `salidas/mangas-pixel`.
 - Videos siempre 9:16 (1080x1920) y **con locución sincronizada** (ver skill `locucion`).
 
 ## Nichos (completar con 5-10 líneas cada uno)
